@@ -1,0 +1,8 @@
+/* NYU violet as the site primary color (header, etc.) */
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color:        #57068c; /* NYU Violet */
+  --md-primary-fg-color--light: #7a2cae;
+  --md-primary-fg-color--dark:  #3d0463;
+  --md-primary-bg-color:        #ffffff; /* text/icons on the header */
+  --md-primary-bg-color--light: #ffffffb3;
+}
