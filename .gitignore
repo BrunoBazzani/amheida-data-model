@@ -1,6 +1,10 @@
 # MkDocs build output
 /site/
 
+# Generated resource-model documentation (rebuilt by tools/generate_docs.py in CI)
+/docs/arches-model/*/
+/docs/downloads/*.schema.json
+
 # Python
 __pycache__/
 *.py[cod]

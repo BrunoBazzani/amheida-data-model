@@ -23,6 +23,7 @@ jobs:
         with:
           python-version: "3.x"
       - run: pip install mkdocs-material
+      - run: python tools/generate_docs.py
       - run: mkdocs build --strict
       - uses: actions/upload-pages-artifact@v5
         with:

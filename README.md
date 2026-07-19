@@ -18,10 +18,17 @@ schema) used by the **[NYU Excavations at Amheida](https://www.amheida.org/)**.
 
 ```bash
 pip install mkdocs-material
+python tools/generate_docs.py   # regenerate the Arches resource-model pages + JSON Schema
 mkdocs serve
 ```
 
 Then open <http://127.0.0.1:8000/>.
+
+The Arches resource-model pages (`docs/arches-model/*/`) and JSON Schema
+(`docs/downloads/*.schema.json`) are **generated** from `data/resource-models/*.json`
+by `tools/generate_docs.py` and are git-ignored. Run the generator before building
+(CI does this automatically). To update the content, replace the exported model JSON in
+`data/resource-models/` and regenerate.
 
 The site is built and deployed to GitHub Pages automatically on every push to
 `main` (see `.github/workflows/deploy.yml`).

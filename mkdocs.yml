@@ -41,7 +41,24 @@ theme:
 
 nav:
   - Home: index.md
-  - Arches data model: arches-model/index.md
+  - Arches data model:
+      - Overview: arches-model/index.md
+      - Photographs:
+          - Overview: arches-model/photographs/index.md
+          - Field guide: arches-model/photographs/field-guide.md
+          - Detailed reference: arches-model/photographs/reference.md
+      - Samples:
+          - Overview: arches-model/samples/index.md
+          - Field guide: arches-model/samples/field-guide.md
+          - Detailed reference: arches-model/samples/reference.md
+      - Small finds:
+          - Overview: arches-model/small-finds/index.md
+          - Field guide: arches-model/small-finds/field-guide.md
+          - Detailed reference: arches-model/small-finds/reference.md
+      - Stratigraphic units:
+          - Overview: arches-model/stratigraphic-units/index.md
+          - Field guide: arches-model/stratigraphic-units/field-guide.md
+          - Detailed reference: arches-model/stratigraphic-units/reference.md
   - Legacy data model:
       - Overview: legacy-model/index.md
       - Main entities:
