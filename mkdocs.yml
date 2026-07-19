@@ -42,7 +42,36 @@ theme:
 nav:
   - Home: index.md
   - Arches data model: arches-model/index.md
-  - Legacy data model: legacy-model/index.md
+  - Legacy data model:
+      - Overview: legacy-model/index.md
+      - Main entities:
+          - campaigns: legacy-model/main-tables/campaigns.md
+          - photos: legacy-model/main-tables/photos.md
+          - samples: legacy-model/main-tables/samples.md
+          - findings: legacy-model/main-tables/findings.md
+          - units: legacy-model/main-tables/units.md
+      - Categories:
+          - findings_categories: legacy-model/main-tables/findings_categories.md
+          - suq1_categories: legacy-model/main-tables/suq1_categories.md
+          - suq2_categories: legacy-model/main-tables/suq2_categories.md
+      - Photo association tables:
+          - photo_contexts: legacy-model/main-tables/photo_contexts.md
+          - photo_findings: legacy-model/main-tables/photo_findings.md
+          - photo_squares: legacy-model/main-tables/photo_squares.md
+          - photo_units: legacy-model/main-tables/photo_units.md
+      - Stratigraphic unit tables:
+          - unit_bricks: legacy-model/main-tables/unit_bricks.md
+          - unit_contexts: legacy-model/main-tables/unit_contexts.md
+          - unit_coordinates: legacy-model/main-tables/unit_coordinates.md
+          - unit_dimensions: legacy-model/main-tables/unit_dimensions.md
+          - unit_elevations: legacy-model/main-tables/unit_elevations.md
+          - unit_inclusions: legacy-model/main-tables/unit_inclusions.md
+          - unit_relationships: legacy-model/main-tables/unit_relationships.md
+          - unit_squares: legacy-model/main-tables/unit_squares.md
+          - unit_suq1: legacy-model/main-tables/unit_suq1.md
+          - unit_suq2: legacy-model/main-tables/unit_suq2.md
+          - unit_suq3: legacy-model/main-tables/unit_suq3.md
+          - units_relationships: legacy-model/main-tables/units_relationships.md
   - Downloads: downloads/index.md
   - Diagrams: diagrams/index.md
   - About & citation: about.md

@@ -1,0 +1,536 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amheida — E/R Diagram</title>
+<style>
+  :root {
+    --bg: #10151a;
+    --header-bg: #161c22;
+    --header-line: #262f36;
+    --ink: #eef1ea;
+    --ink-soft: #9aa5a0;
+    --ochre: #d9905a;
+    --ochre-dim: #a8663c;
+    --verdigris: #7fb3a6;
+    --verdigris-dim: #4f7d74;
+    --card-bg: #1a2126;
+    --card-line: #2a333a;
+
+    --box-flow-fill: #1c2429;
+    --box-flow-line: #3a464e;
+    --box-detail-fill: #171e22;
+    --box-detail-line: #2c363c;
+    --box-hub-fill: #3a2413;
+    --box-hub-line: #d9905a;
+    --box-hubleft-fill: #16211f;
+    --box-hubleft-line: #7fb3a6;
+    --box-unit-fill: #182228;
+    --box-unit-line: #4a6b7a;
+    --box-sat-fill: #17181f;
+    --box-sat-line: #565d78;
+
+    --shadow: 0 18px 44px -20px rgba(0, 0, 0, 0.65);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+  }
+
+  header {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 12px 20px;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--header-line);
+    z-index: 5;
+  }
+
+  .title-block { min-width: 220px; }
+
+  .eyebrow {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    font-weight: 600;
+    margin: 0 0 3px;
+  }
+
+  h1 {
+    font-family: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", -apple-system, sans-serif;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: 0.005em;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .stats {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-line);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+  }
+  .stat strong {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    color: var(--ochre);
+    font-size: 13px;
+  }
+
+  .toolbar {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .zbtn {
+    appearance: none;
+    border: 1px solid var(--card-line);
+    background: var(--card-bg);
+    color: var(--ink);
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: ui-monospace, monospace;
+  }
+  .zbtn:hover { border-color: var(--ochre); color: var(--ochre); }
+  .zbtn:active { transform: translateY(1px); }
+  .zbtn.wide { width: auto; padding: 0 12px; font-size: 12px; letter-spacing: 0.03em; }
+
+  #zlevel {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    min-width: 42px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  main.stage {
+    position: relative;
+    flex: 1 1 auto;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: none;
+    background:
+      radial-gradient(circle at 1px 1px, #232c32 1px, transparent 1px) 0 0 / 28px 28px,
+      var(--bg);
+  }
+  main.stage.grabbing { cursor: grabbing; }
+
+  #viewport {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+
+  svg#erd {
+    display: block;
+    overflow: visible;
+  }
+
+  a.box {
+    cursor: pointer;
+  }
+  .box rect {
+    stroke-width: 1.6;
+    transition: filter 0.12s ease, stroke-width 0.12s ease;
+  }
+  .box text {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Menlo, Consolas, monospace;
+    font-size: 15px;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    fill: var(--ink);
+    text-decoration: none;
+    pointer-events: none;
+  }
+  a.box:hover rect { filter: brightness(1.35); stroke-width: 2.4; }
+  a.box:focus-visible rect { outline: 2px solid var(--ochre); outline-offset: 2px; }
+
+  .box-flow rect { fill: var(--box-flow-fill); stroke: var(--box-flow-line); }
+  .box-detail rect { fill: var(--box-detail-fill); stroke: var(--box-detail-line); }
+  .box-detail text { fill: var(--ink-soft); font-size: 14px; }
+  .box-hub rect { fill: var(--box-hub-fill); stroke: var(--box-hub-line); stroke-width: 2.4; }
+  .box-hub text { font-size: 19px; font-weight: 700; fill: var(--ochre); }
+  .box-hub-left rect { fill: var(--box-hubleft-fill); stroke: var(--box-hubleft-line); stroke-width: 2.2; }
+  .box-hub-left text { fill: var(--verdigris); font-weight: 700; }
+  .box-unit rect { fill: var(--box-unit-fill); stroke: var(--box-unit-line); }
+  .box-satellite rect { fill: var(--box-sat-fill); stroke: var(--box-sat-line); stroke-dasharray: 5 4; }
+  .box-satellite text { fill: var(--ink-soft); font-size: 14px; }
+
+  .edge {
+    fill: none;
+    stroke: var(--ochre-dim);
+    stroke-width: 1.6;
+  }
+  .edge-bridge {
+    stroke: var(--verdigris-dim);
+    stroke-width: 1.6;
+    stroke-dasharray: 7 5;
+  }
+  .bridge-legend {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 11px;
+    fill: var(--verdigris);
+  }
+
+  .legend {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    z-index: 4;
+    background: rgba(26, 33, 38, 0.92);
+    border: 1px solid var(--card-line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(6px);
+    max-width: 380px;
+  }
+  .legend summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 9px 14px;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ochre);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .legend summary::-webkit-details-marker { display: none; }
+  .legend summary .car { color: var(--ink-soft); font-size: 13px; transition: transform 0.15s ease; }
+  .legend[open] summary .car { transform: rotate(90deg); }
+  .legend-body {
+    padding: 4px 14px 14px;
+    border-top: 1px solid var(--card-line);
+  }
+  .lrow {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 7px 0;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .lswatch {
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+    border-radius: 4px;
+    margin-top: 1px;
+  }
+  .lrow strong { color: var(--ink); font-weight: 600; }
+  .lrow code {
+    font-family: ui-monospace, monospace;
+    font-size: 0.95em;
+    color: var(--verdigris);
+  }
+  .lnote {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    padding-top: 8px;
+    margin-top: 4px;
+    border-top: 1px dashed var(--card-line);
+    line-height: 1.5;
+  }
+  .lnote code { color: var(--ochre); }
+  .notation {
+    display: flex;
+    gap: 16px;
+    padding-top: 8px;
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--ink-soft);
+  }
+  .notation span { display: flex; align-items: center; gap: 6px; }
+  .notation svg { flex: 0 0 auto; }
+
+  .hint {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    z-index: 4;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+    background: rgba(26, 33, 38, 0.92);
+    border: 1px solid var(--card-line);
+    border-radius: 8px;
+    padding: 7px 12px;
+  }
+
+  @media (max-width: 720px) {
+    header { gap: 10px; padding: 10px 12px; }
+    .stats { display: none; }
+    h1 { font-size: 15px; }
+    .legend { max-width: calc(100vw - 32px); }
+    .hint { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+
+<header>
+  <div class="title-block">
+    <p class="eyebrow">Amheida · schema.sql</p>
+    <h1>E/R Diagram — active clusters</h1>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong>24</strong>&nbsp;tables</div>
+    <div class="stat"><strong>27</strong>&nbsp;relationships</div>
+    <div class="stat"><strong>3</strong>&nbsp;bridges to units</div>
+  </div>
+  <div class="toolbar">
+    <button class="zbtn" id="zoomOut" title="Zoom out">−</button>
+    <span id="zlevel">100%</span>
+    <button class="zbtn" id="zoomIn" title="Zoom in">+</button>
+    <button class="zbtn wide" id="zoomReset" title="Fit to window">fit</button>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <div id="viewport">
+    <svg id="erd" width="1828" height="944" viewBox="0 0 1828 944" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="many" viewBox="0 0 14 14" refX="1" refY="7" markerWidth="11" markerHeight="11" orient="auto">
+          <path d="M13,7 L1,1 M13,7 L1,7 M13,7 L1,13" fill="none" stroke="#a8663c" stroke-width="1.5" stroke-linecap="round" />
+        </marker>
+        <marker id="one" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="9" markerHeight="9" orient="auto">
+          <path d="M10,2 L10,12" fill="none" stroke="#a8663c" stroke-width="1.6" stroke-linecap="round" />
+        </marker>
+      </defs>
+
+      <path class="edge edge-gutter" d="M 294.0 117.0 L 246.0 117.0 L 246.0 180.2 L 230.0 180.2" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-gutter" d="M 294.0 191.0 L 262.0 191.0 L 262.0 191.0 L 230.0 191.0" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-gutter" d="M 294.0 265.0 L 278.0 265.0 L 278.0 201.8 L 230.0 201.8" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-gutter" d="M 484.0 108.9 L 500.0 108.9 L 500.0 117.0 L 596.0 117.0" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-gutter" d="M 596.0 191.0 L 516.0 191.0 L 516.0 178.8 L 484.0 178.8" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-gutter" d="M 596.0 256.9 L 532.0 256.9 L 532.0 186.9 L 484.0 186.9" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-gutter" d="M 596.0 273.1 L 548.0 273.1 L 548.0 125.1 L 484.0 125.1" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-gutter" d="M 596.0 339.0 L 564.0 339.0 L 564.0 195.1 L 484.0 195.1" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-gutter" d="M 596.0 413.0 L 580.0 413.0 L 580.0 203.2 L 484.0 203.2" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-gutter" d="M 1344.0 117.0 L 1152.0 117.0 L 1152.0 459.5 L 1136.0 459.5" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-gutter" d="M 1344.0 191.0 L 1168.0 191.0 L 1168.0 464.5 L 1136.0 464.5" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-gutter" d="M 1344.0 265.0 L 1184.0 265.0 L 1184.0 469.5 L 1136.0 469.5" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-gutter" d="M 1344.0 339.0 L 1200.0 339.0 L 1200.0 474.5 L 1136.0 474.5" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-gutter" d="M 1344.0 413.0 L 1216.0 413.0 L 1216.0 479.5 L 1136.0 479.5" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-gutter" d="M 1344.0 487.0 L 1232.0 487.0 L 1232.0 484.5 L 1136.0 484.5" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-gutter" d="M 1344.0 552.9 L 1248.0 552.9 L 1248.0 489.5 L 1136.0 489.5" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-gutter" d="M 1344.0 569.1 L 1264.0 569.1 L 1264.0 494.5 L 1136.0 494.5" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-gutter" d="M 1344.0 635.0 L 1280.0 635.0 L 1280.0 499.5 L 1136.0 499.5" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-gutter" d="M 1344.0 709.0 L 1296.0 709.0 L 1296.0 504.5 L 1136.0 504.5" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-gutter" d="M 1344.0 783.0 L 1312.0 783.0 L 1312.0 509.5 L 1136.0 509.5" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-gutter" d="M 1344.0 857.0 L 1328.0 857.0 L 1328.0 514.5 L 1136.0 514.5" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-gutter" d="M 1534.0 561.0 L 1550.0 561.0 L 1550.0 561.0 L 1598.0 561.0" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-gutter" d="M 1534.0 709.0 L 1566.0 709.0 L 1566.0 709.0 L 1598.0 709.0" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-gutter" d="M 1534.0 783.0 L 1582.0 783.0 L 1582.0 783.0 L 1598.0 783.0" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-bridge" d="M 389.0 90.0 L 389.0 30.0 L 966.0 30.0 L 966.0 437.0" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-bridge" d="M 389.0 238.0 L 389.0 50.0 L 1031.0 50.0 L 1031.0 437.0" marker-start="url(#many)" marker-end="url(#one)" />
+      <path class="edge edge-bridge" d="M 691.0 386.0 L 691.0 70.0 L 1096.0 70.0 L 1096.0 437.0" marker-start="url(#many)" marker-end="url(#one)" />
+
+      <a href="main-tables/findings/" target="_top" class="box box-flow" data-table="findings"><rect x="294.0" y="90.0" width="190.0" height="54.0" rx="10" /><text x="389.0" y="117.0">findings</text></a>
+      <a href="main-tables/photos/" target="_top" class="box box-flow" data-table="photos"><rect x="294.0" y="164.0" width="190.0" height="54.0" rx="10" /><text x="389.0" y="191.0">photos</text></a>
+      <a href="main-tables/samples/" target="_top" class="box box-flow" data-table="samples"><rect x="294.0" y="238.0" width="190.0" height="54.0" rx="10" /><text x="389.0" y="265.0">samples</text></a>
+      <a href="main-tables/campaigns/" target="_top" class="box box-hub-left" data-table="campaigns"><rect x="40.0" y="164.0" width="190.0" height="54.0" rx="10" /><text x="135.0" y="191.0">campaigns</text></a>
+      <a href="main-tables/findings_categories/" target="_top" class="box box-detail" data-table="findings_categories"><rect x="596.0" y="90.0" width="190.0" height="54.0" rx="10" /><text x="691.0" y="117.0">findings_categories</text></a>
+      <a href="main-tables/photo_contexts/" target="_top" class="box box-detail" data-table="photo_contexts"><rect x="596.0" y="164.0" width="190.0" height="54.0" rx="10" /><text x="691.0" y="191.0">photo_contexts</text></a>
+      <a href="main-tables/photo_findings/" target="_top" class="box box-detail" data-table="photo_findings"><rect x="596.0" y="238.0" width="190.0" height="54.0" rx="10" /><text x="691.0" y="265.0">photo_findings</text></a>
+      <a href="main-tables/photo_squares/" target="_top" class="box box-detail" data-table="photo_squares"><rect x="596.0" y="312.0" width="190.0" height="54.0" rx="10" /><text x="691.0" y="339.0">photo_squares</text></a>
+      <a href="main-tables/photo_units/" target="_top" class="box box-detail" data-table="photo_units"><rect x="596.0" y="386.0" width="190.0" height="54.0" rx="10" /><text x="691.0" y="413.0">photo_units</text></a>
+      <a href="main-tables/unit_bricks/" target="_top" class="box box-unit" data-table="unit_bricks"><rect x="1344.0" y="90.0" width="190.0" height="54.0" rx="10" /><text x="1439.0" y="117.0">unit_bricks</text></a>
+      <a href="main-tables/unit_contexts/" target="_top" class="box box-unit" data-table="unit_contexts"><rect x="1344.0" y="164.0" width="190.0" height="54.0" rx="10" /><text x="1439.0" y="191.0">unit_contexts</text></a>
+      <a href="main-tables/unit_coordinates/" target="_top" class="box box-unit" data-table="unit_coordinates"><rect x="1344.0" y="238.0" width="190.0" height="54.0" rx="10" /><text x="1439.0" y="265.0">unit_coordinates</text></a>
+      <a href="main-tables/unit_dimensions/" target="_top" class="box box-unit" data-table="unit_dimensions"><rect x="1344.0" y="312.0" width="190.0" height="54.0" rx="10" /><text x="1439.0" y="339.0">unit_dimensions</text></a>
+      <a href="main-tables/unit_elevations/" target="_top" class="box box-unit" data-table="unit_elevations"><rect x="1344.0" y="386.0" width="190.0" height="54.0" rx="10" /><text x="1439.0" y="413.0">unit_elevations</text></a>
+      <a href="main-tables/unit_inclusions/" target="_top" class="box box-unit" data-table="unit_inclusions"><rect x="1344.0" y="460.0" width="190.0" height="54.0" rx="10" /><text x="1439.0" y="487.0">unit_inclusions</text></a>
+      <a href="main-tables/unit_relationships/" target="_top" class="box box-unit" data-table="unit_relationships"><rect x="1344.0" y="534.0" width="190.0" height="54.0" rx="10" /><text x="1439.0" y="561.0">unit_relationships</text></a>
+      <a href="main-tables/unit_squares/" target="_top" class="box box-unit" data-table="unit_squares"><rect x="1344.0" y="608.0" width="190.0" height="54.0" rx="10" /><text x="1439.0" y="635.0">unit_squares</text></a>
+      <a href="main-tables/unit_suq1/" target="_top" class="box box-unit" data-table="unit_suq1"><rect x="1344.0" y="682.0" width="190.0" height="54.0" rx="10" /><text x="1439.0" y="709.0">unit_suq1</text></a>
+      <a href="main-tables/unit_suq2/" target="_top" class="box box-unit" data-table="unit_suq2"><rect x="1344.0" y="756.0" width="190.0" height="54.0" rx="10" /><text x="1439.0" y="783.0">unit_suq2</text></a>
+      <a href="main-tables/unit_suq3/" target="_top" class="box box-unit" data-table="unit_suq3"><rect x="1344.0" y="830.0" width="190.0" height="54.0" rx="10" /><text x="1439.0" y="857.0">unit_suq3</text></a>
+      <a href="main-tables/units/" target="_top" class="box box-hub" data-table="units"><rect x="926.0" y="437.0" width="210.0" height="100.0" rx="10" /><text x="1031.0" y="487.0">units</text></a>
+      <a href="main-tables/units_relationships/" target="_top" class="box box-satellite" data-table="units_relationships"><rect x="1598.0" y="534.0" width="190.0" height="54.0" rx="10" /><text x="1693.0" y="561.0">units_relationships</text></a>
+      <a href="main-tables/suq1_categories/" target="_top" class="box box-satellite" data-table="suq1_categories"><rect x="1598.0" y="682.0" width="190.0" height="54.0" rx="10" /><text x="1693.0" y="709.0">suq1_categories</text></a>
+      <a href="main-tables/suq2_categories/" target="_top" class="box box-satellite" data-table="suq2_categories"><rect x="1598.0" y="756.0" width="190.0" height="54.0" rx="10" /><text x="1693.0" y="783.0">suq2_categories</text></a>
+      <text class="bridge-legend" x="596.0" y="22">direct bridges to units: findings, samples, photo_units</text>
+    </svg>
+  </div>
+
+  <details class="legend" open>
+    <summary>Legend <span class="car">›</span></summary>
+    <div class="legend-body">
+      <div class="lrow"><span class="lswatch" style="background:var(--box-hub-fill);border:1.6px solid var(--box-hub-line)"></span><span><strong>units</strong> — central hub, every <code>unit_xxx</code> table connects to it</span></div>
+      <div class="lrow"><span class="lswatch" style="background:var(--box-hubleft-fill);border:1.6px solid var(--box-hubleft-line)"></span><span><strong>campaigns</strong> — referenced by findings / photos / samples</span></div>
+      <div class="lrow"><span class="lswatch" style="background:var(--box-flow-fill);border:1.6px solid var(--box-flow-line)"></span><span>activity tables (findings, photos, samples)</span></div>
+      <div class="lrow"><span class="lswatch" style="background:var(--box-unit-fill);border:1.6px solid var(--box-unit-line)"></span><span>the <code>unit_xxx</code> family, all linked directly to units</span></div>
+      <div class="lrow"><span class="lswatch" style="background:var(--box-sat-fill);border:1.6px dashed var(--box-sat-line)"></span><span>lookup / category tables (dashed border)</span></div>
+      <div class="notation">
+        <span><svg width="26" height="14"><path d="M24,7 L14,3 M24,7 L14,7 M24,7 L14,11" fill="none" stroke="#9aa5a0" stroke-width="1.4"/></svg>many</span>
+        <span><svg width="18" height="14"><path d="M13,2 L13,12" fill="none" stroke="#9aa5a0" stroke-width="1.5"/></svg>one</span>
+      </div>
+      <div class="lnote">
+        Dashed green lines are direct bridges to <code>units</code> (findings, samples and photo_units also reference a unit on their own, in addition to going through their detail table). Excluded from this diagram: <code>contexts</code>, <code>contexts_types</code>, <code>units_inclusions</code>, <code>users</code>, and legacy/self-referencing fields. Click any table to open its legacy model page.
+      </div>
+    </div>
+  </details>
+
+  <div class="hint">drag to pan · wheel / pinch to zoom</div>
+</main>
+
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var viewport = document.getElementById('viewport');
+  var zlevel = document.getElementById('zlevel');
+  var CANVAS_W = 1828, CANVAS_H = 944;
+  var scale = 1, tx = 0, ty = 0;
+  var MIN_S = 0.15, MAX_S = 3;
+
+  function apply() {
+    viewport.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
+    zlevel.textContent = Math.round(scale * 100) + '%';
+  }
+
+  function clampScale(s) {
+    return Math.max(MIN_S, Math.min(MAX_S, s));
+  }
+
+  function fit() {
+    var r = stage.getBoundingClientRect();
+    var pad = 60;
+    var s = Math.min((r.width - pad) / CANVAS_W, (r.height - pad) / CANVAS_H);
+    scale = clampScale(s);
+    tx = (r.width - CANVAS_W * scale) / 2;
+    ty = (r.height - CANVAS_H * scale) / 2;
+    apply();
+  }
+
+  function zoomAt(clientX, clientY, factor) {
+    var r = stage.getBoundingClientRect();
+    var mx = clientX - r.left, my = clientY - r.top;
+    var newScale = clampScale(scale * factor);
+    var ratio = newScale / scale;
+    tx = mx - (mx - tx) * ratio;
+    ty = my - (my - ty) * ratio;
+    scale = newScale;
+    apply();
+  }
+
+  document.getElementById('zoomIn').addEventListener('click', function () {
+    var r = stage.getBoundingClientRect();
+    zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.25);
+  });
+  document.getElementById('zoomOut').addEventListener('click', function () {
+    var r = stage.getBoundingClientRect();
+    zoomAt(r.left + r.width / 2, r.top + r.height / 2, 0.8);
+  });
+  document.getElementById('zoomReset').addEventListener('click', fit);
+
+  stage.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var factor = e.deltaY < 0 ? 1.1 : 0.9;
+    zoomAt(e.clientX, e.clientY, factor);
+  }, { passive: false });
+
+  // drag to pan (mouse)
+  var dragging = false, lastX = 0, lastY = 0;
+  stage.addEventListener('mousedown', function (e) {
+    dragging = true;
+    lastX = e.clientX; lastY = e.clientY;
+    stage.classList.add('grabbing');
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (!dragging) return;
+    tx += e.clientX - lastX;
+    ty += e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    apply();
+  });
+  window.addEventListener('mouseup', function () {
+    dragging = false;
+    stage.classList.remove('grabbing');
+  });
+
+  // touch: pan (1 finger), pinch-zoom (2 fingers)
+  var touchMode = null, lastDist = 0, lastMid = null;
+  function dist(t0, t1) {
+    var dx = t0.clientX - t1.clientX, dy = t0.clientY - t1.clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+  function mid(t0, t1) {
+    return { x: (t0.clientX + t1.clientX) / 2, y: (t0.clientY + t1.clientY) / 2 };
+  }
+  stage.addEventListener('touchstart', function (e) {
+    if (e.touches.length === 1) {
+      touchMode = 'pan';
+      lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
+    } else if (e.touches.length === 2) {
+      touchMode = 'pinch';
+      lastDist = dist(e.touches[0], e.touches[1]);
+      lastMid = mid(e.touches[0], e.touches[1]);
+    }
+  }, { passive: true });
+  stage.addEventListener('touchmove', function (e) {
+    if (touchMode === 'pan' && e.touches.length === 1) {
+      e.preventDefault();
+      tx += e.touches[0].clientX - lastX;
+      ty += e.touches[0].clientY - lastY;
+      lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
+      apply();
+    } else if (touchMode === 'pinch' && e.touches.length === 2) {
+      e.preventDefault();
+      var d = dist(e.touches[0], e.touches[1]);
+      var m = mid(e.touches[0], e.touches[1]);
+      zoomAt(m.x, m.y, d / lastDist);
+      lastDist = d;
+      lastMid = m;
+    }
+  }, { passive: false });
+  stage.addEventListener('touchend', function () { touchMode = null; });
+
+  window.addEventListener('resize', fit);
+  fit();
+})();
+</script>
