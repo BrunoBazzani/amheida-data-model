@@ -59,6 +59,7 @@ nav:
           - Overview: arches-model/stratigraphic-units/index.md
           - Field guide: arches-model/stratigraphic-units/field-guide.md
           - Detailed reference: arches-model/stratigraphic-units/reference.md
+  - Paper forms: paper-forms/index.md
   - Legacy data model:
       - Overview: legacy-model/index.md
       - Main entities:

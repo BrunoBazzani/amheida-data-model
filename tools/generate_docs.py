@@ -27,6 +27,14 @@ DIAGRAMS_DIR = ROOT / "docs" / "diagrams"
 TECH_LEAF_NAMES = {"Recorded by", "Entered by", "Revised by", "Audited by", "Legacy id"}
 TECH_GROUP_NAMES = {"People"}
 
+# Paper form(s) per model slug (files live in docs/paper-forms/).
+FORMS = {
+    "photographs": [("Photo list", "photo-list.pdf")],
+    "samples": [("Sample", "sample.pdf")],
+    "small-finds": [("Small find", "small-find.pdf")],
+    "stratigraphic-units": [("DSU", "dsu.pdf"), ("FSU", "fsu.pdf")],
+}
+
 # Datatype -> plain-language type (field guide). {target} filled for resource-instance.
 PLAIN_SINGLE = {
     "string": "text",
@@ -356,6 +364,14 @@ def render_overview(m: Model) -> str:
         f"- **[Detailed reference](reference.md)** — CIDOC-CRM classes, ontology properties and Arches data types.",
         f"- **[JSON Schema](../../downloads/{m.slug}.schema.json)** — machine-readable structure.",
         "",
+    ]
+    forms = FORMS.get(m.slug, [])
+    if forms:
+        links = " · ".join(f"[{label} (PDF)](../../paper-forms/{fn})" for label, fn in forms)
+        out += ["## Paper form", "",
+                f"The paper form used on site to record this data: {links}. "
+                "See [all paper forms](../../paper-forms/index.md).", ""]
+    out += [
         "## Structure",
         "",
         "The nodegroups of this model, with the number of fields in each. See the",

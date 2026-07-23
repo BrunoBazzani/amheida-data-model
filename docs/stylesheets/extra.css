@@ -5,4 +5,11 @@
   --md-primary-fg-color--dark:  #3d0463;
   --md-primary-bg-color:        #ffffff; /* text/icons on the header */
   --md-primary-bg-color--light: #ffffffb3;
+  /* Body links use their own colour (the violet is reserved for the header) */
+  --md-typeset-a-color:         #1565c0;
+}
+
+/* Lighter link colour in dark mode for contrast */
+[data-md-color-scheme="slate"] {
+  --md-typeset-a-color:         #82b1ff;
 }
