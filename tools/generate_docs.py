@@ -12,6 +12,7 @@ All generated files are git-ignored and rebuilt by CI before `mkdocs build`.
 Pure standard library — no third-party dependencies.
 """
 from __future__ import annotations
+import itertools
 import json
 import re
 import pathlib
@@ -20,6 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]          # doc/
 DATA = ROOT / "data" / "resource-models"
 ARCHES_DIR = ROOT / "docs" / "arches-model"
 DOWNLOADS_DIR = ROOT / "docs" / "downloads"
+DIAGRAMS_DIR = ROOT / "docs" / "diagrams"
 
 # Fields treated as technical / audit (separated out of the field guide).
 TECH_LEAF_NAMES = {"Recorded by", "Entered by", "Revised by", "Audited by", "Legacy id"}
@@ -186,6 +188,33 @@ class Model:
         schema.update({k: v for k, v in root.items() if k not in ("title",)})
         return schema
 
+    # ---- Mermaid structure diagram (nodegroup hierarchy + field counts) ----
+    def mermaid_structure(self) -> str:
+        counter = itertools.count()
+        idmap: dict[str, str] = {}
+
+        def nid(nodeid):
+            if nodeid not in idmap:
+                idmap[nodeid] = f"n{next(counter)}"
+            return idmap[nodeid]
+
+        def leaf_count(gid):
+            return sum(1 for c in self.children.get(gid, []) if not self.is_group(c))
+
+        lines = ["```mermaid", "flowchart TD"]
+        lines.append(f'    {nid(self.root_id)}["{self.name}"]')
+
+        def walk(gid):
+            for c in self.children.get(gid, []):
+                if self.is_group(c):
+                    label = f'{self.n(c)["name"]} ({leaf_count(c)})'
+                    lines.append(f'    {nid(gid)} --> {nid(c)}["{label}"]')
+                    walk(c)
+
+        walk(self.root_id)
+        lines.append("```")
+        return "\n".join(lines)
+
 
 # ---------------- Markdown rendering ----------------
 
@@ -327,7 +356,62 @@ def render_overview(m: Model) -> str:
         f"- **[Detailed reference](reference.md)** — CIDOC-CRM classes, ontology properties and Arches data types.",
         f"- **[JSON Schema](../../downloads/{m.slug}.schema.json)** — machine-readable structure.",
         "",
+        "## Structure",
+        "",
+        "The nodegroups of this model, with the number of fields in each. See the",
+        "[field guide](field-guide.md) for the fields themselves.",
+        "",
+        m.mermaid_structure(),
+        "",
     ]
+    return "\n".join(out).rstrip() + "\n"
+
+
+def build_relationships(models):
+    """List cross-model links: (src_slug, dst_slug, label, inferred)."""
+    name2slug = {m.name: m.slug for m in models}
+    edges = []
+    seen = set()
+    for m in models:
+        for n in m.g["nodes"]:
+            if n["datatype"] not in ("resource-instance", "resource-instance-list"):
+                continue
+            tgts = target_models(n)
+            if tgts:
+                tname, inferred = tgts[0], False
+            else:  # target not set in export: infer from the field name
+                tname, inferred = n["name"], True
+            if tname in name2slug:
+                key = (m.slug, name2slug[tname], n["name"])
+                if key not in seen:
+                    seen.add(key)
+                    edges.append((m.slug, name2slug[tname], n["name"], inferred))
+    return edges
+
+
+def render_diagrams(models) -> str:
+    mid = lambda slug: slug.replace("-", "_")
+    edges = build_relationships(models)
+    any_inferred = any(e[3] for e in edges)
+
+    out = ["# Diagrams", "",
+           "Schematic overviews of the Arches data model, generated from the resource-model",
+           "definitions. Per-model structure diagrams are on each model's overview page under",
+           "[Arches data model](../arches-model/index.md).", "",
+           "## Model relationships", "",
+           "How the resource models reference one another, through their link fields",
+           "(Arches *resource-instance* nodes).", "",
+           "```mermaid", "flowchart LR"]
+    for m in models:
+        out.append(f'    {mid(m.slug)}["{m.name}"]')
+    for src, dst, label, inferred in edges:
+        arrow = "-.->" if inferred else "-->"
+        out.append(f'    {mid(src)} {arrow}|{label}| {mid(dst)}')
+    out.append("```")
+    out.append("")
+    if any_inferred:
+        out += ["*Solid arrow: link with an explicit target in the export. "
+                "Dotted arrow: target inferred from the field name (not set in the export).*", ""]
     return "\n".join(out).rstrip() + "\n"
 
 
@@ -349,6 +433,10 @@ def main():
             json.dumps(m.json_schema(), ensure_ascii=False, indent=2), encoding="utf-8"
         )
         print(f"generated: {m.name} -> {m.slug}")
+
+    DIAGRAMS_DIR.mkdir(parents=True, exist_ok=True)
+    (DIAGRAMS_DIR / "index.md").write_text(render_diagrams(models), encoding="utf-8")
+    print("generated: diagrams/index.md")
     print(f"done: {len(models)} models")
 
 

@@ -4,6 +4,7 @@
 # Generated resource-model documentation (rebuilt by tools/generate_docs.py in CI)
 /docs/arches-model/*/
 /docs/downloads/*.schema.json
+/docs/diagrams/index.md
 
 # Python
 __pycache__/
