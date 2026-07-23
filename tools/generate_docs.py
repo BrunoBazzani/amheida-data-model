@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the Arches resource-model documentation from the exported graph JSON.
 
-Reads  doc/data/resource-models/*.json  and writes, for each model:
+Reads  doc/docs/downloads/resource-models/*.json  and writes, for each model:
 
   docs/arches-model/<slug>/index.md        model overview
   docs/arches-model/<slug>/field-guide.md  plain-language field guide (deliverable 1)
@@ -18,7 +18,7 @@ import re
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]          # doc/
-DATA = ROOT / "data" / "resource-models"
+DATA = ROOT / "docs" / "downloads" / "resource-models"
 ARCHES_DIR = ROOT / "docs" / "arches-model"
 DOWNLOADS_DIR = ROOT / "docs" / "downloads"
 DIAGRAMS_DIR = ROOT / "docs" / "diagrams"
