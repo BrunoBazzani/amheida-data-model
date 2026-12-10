@@ -10,6 +10,20 @@ underlying data model **human-readable** and **machine-readable**, independently
 the Arches software, so that the meaning of every field is clear to archaeologists,
 data managers and external researchers alike.
 
+## Origin and future of the data model
+
+This first version of the Arches data model is derived from the
+[legacy data model](legacy-model/index.md): the relational database used by the
+project before the migration to Arches. Its structure and fields were carried over
+largely as they were, mapped to CIDOC-CRM, without major redesign or improvement.
+
+We hope to extend and improve the data model in the near future, taking fuller
+advantage of what Arches and CIDOC-CRM make possible. This documentation will be
+updated as the model evolves.
+
+The legacy database is open to the public and can be consulted at
+[www.amheida.com](https://www.amheida.com){ target=_blank rel=noopener }.
+
 ## What you will find here
 
 <div class="grid cards" markdown>
