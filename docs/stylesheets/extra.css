@@ -1,15 +1,78 @@
-/* NYU violet as the site primary color (header, etc.) */
-[data-md-color-primary="custom"] {
-  --md-primary-fg-color:        #57068c; /* NYU Violet */
-  --md-primary-fg-color--light: #7a2cae;
-  --md-primary-fg-color--dark:  #3d0463;
-  --md-primary-bg-color:        #ffffff; /* text/icons on the header */
-  --md-primary-bg-color--light: #ffffffb3;
-  /* Body links use their own colour (the violet is reserved for the header) */
-  --md-typeset-a-color:         #1565c0;
+/* Light header: white in light mode; in dark mode the header takes the page background
+   (Material's "black" primary is slightly darker), so Safari's tab bar, which samples
+   the top of the page, stays neutral too. */
+[data-md-color-scheme="slate"][data-md-color-primary="black"] .md-header,
+[data-md-color-scheme="slate"][data-md-color-primary="black"] .md-tabs {
+  background-color: var(--md-default-bg-color);
 }
 
-/* Lighter link colour in dark mode for contrast */
-[data-md-color-scheme="slate"] {
-  --md-typeset-a-color:         #82b1ff;
+/* Model-relationship graph on the Diagrams page (generated inline SVG) */
+.model-graph {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  margin: 1em auto;
+  font-family: var(--md-text-font-family);
 }
+.model-graph-edge {
+  fill: none;
+  stroke: var(--md-default-fg-color--light);
+  stroke-width: 1.5;
+}
+.model-graph-arrowhead { fill: var(--md-default-fg-color--light); }
+.model-graph-label {
+  font-size: 13px;
+  fill: var(--md-default-fg-color);
+  paint-order: stroke;
+  stroke: var(--md-default-bg-color);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.model-graph-node rect {
+  fill: var(--md-default-bg-color);
+  stroke: var(--md-typeset-a-color);
+  stroke-width: 2;
+}
+.model-graph-node text {
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--md-default-fg-color);
+}
+.model-graph-centre rect { fill: var(--md-typeset-a-color); }
+.model-graph-centre text { fill: var(--md-default-bg-color); }
+.model-graph-node:hover rect,
+.model-graph-node:focus rect { stroke: var(--md-accent-fg-color); stroke-width: 3; }
+.model-graph-node { cursor: pointer; }
+
+/* Arches controlled lists: collapsible tree (docs/javascripts/acl-tree.js) */
+.acl-tree { overflow-x: auto; margin: 1em 0; }
+.acl-tree-toolbar { display: flex; gap: 0.6em; margin-bottom: 0.6em; }
+.acl-tree-toolbar .md-button {
+  font-size: 0.7rem;
+  padding: 0.3em 1em;
+  color: var(--md-default-fg-color--light);
+  border-color: var(--md-default-fg-color--lighter);
+}
+.acl-tree-toolbar .md-button:hover,
+.acl-tree-toolbar .md-button:focus {
+  color: var(--md-accent-bg-color);
+  background-color: var(--md-accent-fg-color);
+  border-color: var(--md-accent-fg-color);
+}
+.acl-tree-svg { display: block; font-family: var(--md-text-font-family); font-size: 14px; }
+.acl-links path { fill: none; stroke: var(--md-default-fg-color--lighter); stroke-width: 1.2; }
+.acl-node circle {
+  fill: var(--md-default-bg-color);
+  stroke: var(--md-default-fg-color--light);
+  stroke-width: 1.5;
+}
+.acl-parent { cursor: pointer; }
+.acl-parent circle { fill: var(--md-typeset-a-color); stroke: var(--md-typeset-a-color); }
+.acl-parent.acl-open circle { fill: var(--md-default-bg-color); }
+.acl-sign { stroke: var(--md-default-bg-color); stroke-width: 1.6; }
+.acl-open .acl-sign { stroke: var(--md-typeset-a-color); }
+.acl-parent:hover circle, .acl-parent:focus circle { stroke: var(--md-accent-fg-color); stroke-width: 2.5; }
+.acl-parent:focus { outline: none; }
+.acl-tree-label { fill: var(--md-default-fg-color); }
+.acl-parent .acl-tree-label { font-weight: 700; }
+.acl-tree-count, .acl-tree-def { fill: var(--md-default-fg-color--light); }

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+  xmlns:arches="http://isaw-demo.opentechstrategies.com/"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+>
+  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/54f52d5a-b421-49bf-b4fd-b2d7490f900b">
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</arches:sortorder>
+    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/54f52d5a-b421-49bf-b4fd-b2d7490f900b</dcterms:identifier>
+    <skos:inScheme>
+      <skos:ConceptScheme rdf:about="http://isaw-demo.opentechstrategies.com/2c491953-57c8-4bb6-8e1b-bc361319d1b7">
+        <dcterms:title>SU inclusions</dcterms:title>
+      </skos:ConceptScheme>
+    </skos:inScheme>
+    <skos:prefLabel xml:lang="en">other</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/1d2361d6-f84b-4f4f-995c-fc8a766194cd">
+    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/1d2361d6-f84b-4f4f-995c-fc8a766194cd</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</arches:sortorder>
+    <skos:prefLabel xml:lang="en">ash</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/2c491953-57c8-4bb6-8e1b-bc361319d1b7"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/312e177f-6f1e-4afd-8e55-070429175391">
+    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/312e177f-6f1e-4afd-8e55-070429175391</dcterms:identifier>
+    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/2c491953-57c8-4bb6-8e1b-bc361319d1b7"/>
+    <skos:prefLabel xml:lang="en">boulder</skos:prefLabel>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</arches:sortorder>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/b993c339-2eaf-4c92-8a41-9b917416e68a">
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</arches:sortorder>
+    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/2c491953-57c8-4bb6-8e1b-bc361319d1b7"/>
+    <skos:prefLabel xml:lang="en">pebbles</skos:prefLabel>
+    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/b993c339-2eaf-4c92-8a41-9b917416e68a</dcterms:identifier>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/fe481490-1f81-43d5-b806-8f1be39bb63a">
+    <skos:prefLabel xml:lang="en">mud brick fragments</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/2c491953-57c8-4bb6-8e1b-bc361319d1b7"/>
+    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/fe481490-1f81-43d5-b806-8f1be39bb63a</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</arches:sortorder>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/7cd20254-4e5f-4961-8a6b-d6a63e2c5f8b">
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</arches:sortorder>
+    <skos:prefLabel xml:lang="en">lime spots</skos:prefLabel>
+    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/7cd20254-4e5f-4961-8a6b-d6a63e2c5f8b</dcterms:identifier>
+    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/2c491953-57c8-4bb6-8e1b-bc361319d1b7"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/619dfdd8-3c1c-4af4-9cb6-0037c15db4aa">
+    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/619dfdd8-3c1c-4af4-9cb6-0037c15db4aa</dcterms:identifier>
+    <skos:prefLabel xml:lang="en">charcoal</skos:prefLabel>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</arches:sortorder>
+    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/2c491953-57c8-4bb6-8e1b-bc361319d1b7"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/1a14ee07-f21e-495b-b54e-9978a41bf891">
+    <skos:prefLabel xml:lang="en">cobbles</skos:prefLabel>
+    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/1a14ee07-f21e-495b-b54e-9978a41bf891</dcterms:identifier>
+    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/2c491953-57c8-4bb6-8e1b-bc361319d1b7"/>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</arches:sortorder>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/5a6065a3-7c7a-4c0b-aeb8-3c4c92cec63b">
+    <skos:prefLabel xml:lang="en">pottery</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/2c491953-57c8-4bb6-8e1b-bc361319d1b7"/>
+    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/5a6065a3-7c7a-4c0b-aeb8-3c4c92cec63b</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</arches:sortorder>
+  </skos:Concept>
+</rdf:RDF>

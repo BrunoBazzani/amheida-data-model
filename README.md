@@ -9,7 +9,7 @@ schema) used by the **[NYU Excavations at Amheida](https://www.amheida.org/)**.
 ## What's here
 
 - **Arches data model** — the resource models (Photographs, Samples, Small finds,
-  Stratigraphic units) documented as a field guide, a detailed CIDOC-CRM reference,
+  Stratigraphic units) documented as plain-language field descriptions, a detailed CIDOC-CRM reference,
   and machine-readable JSON Schema.
 - **Legacy data model** — the original database schema as SQL `CREATE TABLE` files.
 - **Downloads** and **diagrams**.

@@ -17,8 +17,8 @@ data managers and external researchers alike.
 - :material-sitemap: **[Arches data model](arches-model/index.md)**
 
     The current resource models — Photographs, Samples, Small finds and
-    Stratigraphic units — documented at three levels of detail, from a plain
-    field guide to a full CIDOC-CRM mapping.
+    Stratigraphic units — documented at three levels of detail, from plain
+    field descriptions to a full CIDOC-CRM mapping.
 
 - :material-database: **[Legacy data model](legacy-model/index.md)**
 

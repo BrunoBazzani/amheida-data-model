@@ -16,7 +16,6 @@ theme:
     repo: fontawesome/brands/github
   features:
     - navigation.tracking
-    - navigation.sections
     - navigation.top
     - navigation.indexes
     - search.suggest
@@ -26,14 +25,14 @@ theme:
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: custom
+      primary: white
       accent: deep orange
       toggle:
         icon: material/weather-night
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: custom
+      primary: black
       accent: deep orange
       toggle:
         icon: material/weather-sunny
@@ -45,20 +44,29 @@ nav:
       - Overview: arches-model/index.md
       - Photographs:
           - Overview: arches-model/photographs/index.md
-          - Field guide: arches-model/photographs/field-guide.md
+          - Field descriptions: arches-model/photographs/field-guide.md
           - Detailed reference: arches-model/photographs/reference.md
       - Samples:
           - Overview: arches-model/samples/index.md
-          - Field guide: arches-model/samples/field-guide.md
+          - Field descriptions: arches-model/samples/field-guide.md
           - Detailed reference: arches-model/samples/reference.md
       - Small finds:
           - Overview: arches-model/small-finds/index.md
-          - Field guide: arches-model/small-finds/field-guide.md
+          - Field descriptions: arches-model/small-finds/field-guide.md
           - Detailed reference: arches-model/small-finds/reference.md
       - Stratigraphic units:
           - Overview: arches-model/stratigraphic-units/index.md
-          - Field guide: arches-model/stratigraphic-units/field-guide.md
+          - Field descriptions: arches-model/stratigraphic-units/field-guide.md
           - Detailed reference: arches-model/stratigraphic-units/reference.md
+      - Arches Controlled Lists:
+          - arches-model/controlled-lists/index.md
+          - Campaigns: arches-model/controlled-lists/campaigns.md
+          - Contexts: arches-model/controlled-lists/contexts.md
+          - Dig areas: arches-model/controlled-lists/dig-areas.md
+          - Small find categories: arches-model/controlled-lists/small-find-categories.md
+          - SU inclusion approximate quantities: arches-model/controlled-lists/su-inclusion-approximate-quantities.md
+          - SU inclusions: arches-model/controlled-lists/su-inclusions.md
+          - SU relationships: arches-model/controlled-lists/su-relationships.md
   - Paper forms: paper-forms/index.md
   - Legacy data model:
       - Overview: legacy-model/index.md
@@ -119,3 +127,6 @@ plugins:
 
 extra_css:
   - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/acl-tree.js
