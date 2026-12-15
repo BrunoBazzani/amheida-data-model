@@ -10,6 +10,14 @@ skos:broader / skos:narrower) are rendered as a collapsible tree (see
 docs/javascripts/acl-tree.js); flat lists as a two-column table. Both are sorted
 alphabetically (natural order, so "A2" comes before "A10").
 
+Every item gets an HTML anchor equal to its UUID (``id`` on the table row or tree
+node), so that the item URI stored in Arches,
+  https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/<slug>/#<uuid>
+lands on that item. The UUID is read from the fragment of the item's
+dcterms:identifier, falling back to the last path segment of rdf:about. The hash
+part of the URI (#<uuid>) is shown next to each item as a link to it, with the full
+URI as tooltip.
+
 Standard library only: RDF/XML nests concept descriptions inside skos:broader /
 skos:narrower, so every skos:Concept element is collected and merged by rdf:about.
 """
@@ -70,6 +78,9 @@ class ControlledList:
         for c in root.iter(SKOS + "Concept"):
             cid = c.get(RDF + "about")
             d = self.concepts.setdefault(cid, {})
+            ident = c.find(DCT + "identifier")
+            if ident is not None and ident.text and ident.text.strip():
+                d["identifier"] = ident.text.strip()
             for prop in ("prefLabel", "definition"):
                 e = c.find(SKOS + prop)
                 if e is not None and e.text and e.text.strip():
@@ -89,6 +100,29 @@ class ControlledList:
             self.children.setdefault(self.parent.get(cid), []).append(cid)
         for kids in self.children.values():
             kids.sort(key=lambda k: natural_key(self.label(k)))
+
+    def item_id(self, cid) -> str:
+        """Item UUID, used as the HTML anchor of the item on its page."""
+        uuid = cid.rstrip("/").rsplit("/", 1)[-1]
+        ident = self.concepts[cid].get("identifier", "")
+        if "#" in ident:
+            path, frag = ident.split("#", 1)
+            if frag != uuid:
+                print(f"WARNING: {self.title}: identifier {ident} does not match item {uuid}")
+            if path.rstrip("/").rsplit("/", 1)[-1] != self.slug:
+                print(f"WARNING: {self.title}: identifier {ident} points to another page than {self.slug}")
+            return frag
+        return uuid
+
+    def uri(self, cid) -> str:
+        """The URI Arches stores for the item (dcterms:identifier)."""
+        return self.concepts[cid].get("identifier", "")
+
+    def uri_link(self, cid) -> str:
+        """<a> to the item's anchor, showing #<uuid>, with the full URI as tooltip."""
+        anchor = html.escape(self.item_id(cid))
+        title = f' title="{html.escape(self.uri(cid))}"' if self.uri(cid) else ""
+        return f'<a class="acl-uri" href="#{anchor}"{title}><code>#{anchor}</code></a>'
 
     def label(self, cid) -> str:
         return self.concepts[cid].get("prefLabel", "")
@@ -130,14 +164,30 @@ def render_tree_html(cl: ControlledList) -> str:
             lab = html.escape(cl.label(cid))
             dfn = cl.definition(cid)
             dfn_html = f' <span class="acl-def">{html.escape(dfn)}</span>' if dfn else ""
+            li = (f'<li id="{html.escape(cl.item_id(cid))}"><span class="acl-label">{lab}</span>'
+                  f'{dfn_html} {cl.uri_link(cid)}')
             if cl.children.get(cid):
-                lines.append(f'<li><span class="acl-label">{lab}</span>{dfn_html}')
+                lines.append(li)
                 lines.append(ul(cid, depth + 1))
                 lines.append("</li>")
             else:
-                lines.append(f'<li><span class="acl-label">{lab}</span>{dfn_html}</li>')
+                lines.append(li + "</li>")
         return "<ul>" + "".join(lines) + "</ul>"
     return f'<div class="acl-tree" data-title="{html.escape(cl.title)}">{ul(None, 0)}</div>'
+
+
+def render_table_html(cl: ControlledList) -> str:
+    """Two-column table as raw HTML, so that each row can carry the item UUID as id."""
+    rows = []
+    for cid in sorted(cl.concepts, key=lambda k: natural_key(cl.label(k))):
+        dfn = cl.definition(cid)
+        rows.append(f'<tr id="{html.escape(cl.item_id(cid))}">'
+                    f'<td>{html.escape(cl.label(cid))}</td>'
+                    f'<td>{html.escape(dfn) if dfn else "—"}</td>'
+                    f'<td>{cl.uri_link(cid)}</td></tr>')
+    return ('<div class="acl-table">\n<table>\n<thead><tr><th>Value (skos:prefLabel)</th>'
+            '<th>Definition (skos:definition)</th><th>URI</th></tr></thead>\n<tbody>\n'
+            + "\n".join(rows) + "\n</tbody>\n</table>\n</div>")
 
 
 def render_list_page(cl: ControlledList) -> str:
@@ -149,16 +199,16 @@ def render_list_page(cl: ControlledList) -> str:
         out += [f"Used by the resource {noun}: {links}.", ""]
     else:
         out += ["Not currently used by any resource model.", ""]
+    page = next((cl.uri(c).split("#", 1)[0] for c in cl.concepts if "#" in cl.uri(c)), "")
+    if page:
+        out += [f"Each value has the URI `{page}#<uuid>`, where `<uuid>` is the identifier",
+                "shown next to it (hover over it to see the full URI, click it to link to the value).", ""]
     if cl.hierarchical:
         out += ["The list is hierarchical. Click a value marked + to show the values below it,",
                 "or use *Expand all* / *Collapse all*. Values are sorted alphabetically at each level.",
                 "", render_tree_html(cl), ""]
     else:
-        out += ["Values sorted alphabetically.", "",
-                "| Value (skos:prefLabel) | Definition (skos:definition) |", "|---|---|"]
-        for cid in sorted(cl.concepts, key=lambda k: natural_key(cl.label(k))):
-            out.append(f"| {cell(cl.label(cid))} | {cell(cl.definition(cid)) or '—'} |")
-        out.append("")
+        out += ["Values sorted alphabetically.", "", render_table_html(cl), ""]
     out += ["[← All controlled lists](index.md)", ""]
     return "\n".join(out)
 

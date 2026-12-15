@@ -5,6 +5,11 @@
  * optional definition in .acl-def) and draws it as an indented SVG tree with elbow
  * connectors. Nodes with children toggle on click / Enter / Space. The original list
  * stays in the DOM (hidden) so that it remains searchable.
+ *
+ * Each <li> carries the item UUID as id. The id moves to the SVG node (only while the
+ * node is drawn), and when the page is opened with #<uuid> (or the hash changes) the
+ * ancestors of that item are opened, the item is highlighted and scrolled into view.
+ * The item's .acl-uri link (#<uuid>, full URI as title) is drawn after its text.
  */
 (function () {
   "use strict";
@@ -12,19 +17,31 @@
   var ROW = 28, INDENT = 26, PAD_X = 14, PAD_Y = 18, R = 6;
   var SVG_NS = "http://www.w3.org/2000/svg";
 
-  function parse(ul, depth) {
+  function parse(ul, depth, parent, byId) {
     var nodes = [];
     Array.prototype.forEach.call(ul.children, function (li) {
       var label = li.querySelector(":scope > .acl-label");
       var def = li.querySelector(":scope > .acl-def");
       var sub = li.querySelector(":scope > ul");
-      nodes.push({
+      var uri = li.querySelector(":scope > .acl-uri");
+      var node = {
+        id: li.id || "",
         label: label ? label.textContent : "",
         def: def ? def.textContent : "",
+        uri: uri ? uri.getAttribute("title") || "" : "",
         depth: depth,
-        children: sub ? parse(sub, depth + 1) : [],
+        parent: parent,
+        children: [],
         open: false
-      });
+      };
+      if (node.id) {
+        // the anchor belongs to the drawn node, not to the hidden list
+        byId[node.id] = node;
+        li.removeAttribute("id");
+        li.setAttribute("data-id", node.id);
+      }
+      if (sub) node.children = parse(sub, depth + 1, node, byId);
+      nodes.push(node);
     });
     return nodes;
   }
@@ -47,7 +64,9 @@
   function build(container) {
     var list = container.querySelector(":scope > ul");
     if (!list) return;
-    var roots = parse(list, 0);
+    var byId = {};
+    var roots = parse(list, 0, null, byId);
+    var target = null;
     list.hidden = true;
 
     var toolbar = document.createElement("div");
@@ -109,6 +128,8 @@
           });
           if (n === focusNode) focusEl = g;
         }
+        if (n.id) g.setAttribute("id", n.id);
+        if (n === target) g.classList.add("acl-target");
         var t = el("text", { x: R + 8, y: 0, "dominant-baseline": "central" }, g);
         var lab = el("tspan", { "class": "acl-tree-label" }, t);
         lab.textContent = n.label;
@@ -120,6 +141,21 @@
           var d = el("tspan", { "class": "acl-tree-def" }, t);
           d.textContent = "  —  " + n.def;
         }
+        if (n.id) {
+          var a = el("a", { "class": "acl-tree-uri", href: "#" + n.id }, t);
+          var at = el("tspan", {}, a);
+          at.textContent = "   #" + n.id;
+          if (n.uri) el("title", {}, a).textContent = n.uri;
+          // a link click must not toggle the node
+          a.addEventListener("click", function (ev) { ev.stopPropagation(); });
+        }
+        if (n === target) {
+          // highlight band behind the targeted item
+          var b = t.getBBox();
+          var band = el("rect", { "class": "acl-target-band", x: -R - 4, y: -ROW / 2 + 2,
+                                  width: b.x + b.width + R + 10, height: ROW - 4, rx: 4 });
+          g.insertBefore(band, g.firstChild);
+        }
       });
 
       // size the SVG to its content so long labels are not clipped
@@ -129,14 +165,41 @@
       if (focusEl) focusEl.focus();
     }
 
+    // open the ancestors of the item with this id, highlight it and scroll to it
+    container.aclReveal = function (id) {
+      var n = byId[id];
+      if (!n) return false;
+      target = n;
+      for (var p = n.parent; p; p = p.parent) p.open = true;
+      render();
+      var g = svg.querySelector('[id="' + id + '"]');
+      if (g) g.scrollIntoView({ block: "center", inline: "nearest" });
+      return true;
+    };
+
     render();
+  }
+
+  function currentId() {
+    try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ""; }
+  }
+
+  function reveal() {
+    var id = currentId();
+    if (!id) return;
+    document.querySelectorAll(".acl-tree").forEach(function (c) {
+      if (c.aclReveal) c.aclReveal(id);
+    });
   }
 
   function init() {
     document.querySelectorAll(".acl-tree").forEach(function (c) {
       if (!c.dataset.ready) { c.dataset.ready = "1"; build(c); }
     });
+    reveal();
   }
+
+  window.addEventListener("hashchange", reveal);
 
   // Material's instant navigation exposes document$; otherwise run on load.
   if (typeof window.document$ !== "undefined" && window.document$.subscribe) {

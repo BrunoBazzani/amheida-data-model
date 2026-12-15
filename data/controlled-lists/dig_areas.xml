@@ -1,159 +1,166 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rdf:RDF
   xmlns:dcterms="http://purl.org/dc/terms/"
-  xmlns:arches="http://isaw-demo.opentechstrategies.com/"
+  xmlns:arches="http://localhost/"
   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
   xmlns:skos="http://www.w3.org/2004/02/skos/core#"
 >
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/6b6c7183-3364-4743-814a-c2cf2b6bdc63">
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">16</arches:sortorder>
-    <skos:prefLabel xml:lang="en">4.3</skos:prefLabel>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/6b6c7183-3364-4743-814a-c2cf2b6bdc63</dcterms:identifier>
-    <skos:definition xml:lang="en">tdb</skos:definition>
+  <skos:Concept rdf:about="http://localhost/1d082628-8b13-429f-a85a-5c6877c9be9c">
+    <skos:definition xml:lang="en">Dig area for University of Reading excavation 2012</skos:definition>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/dig-areas/#1d082628-8b13-429f-a85a-5c6877c9be9c</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</arches:sortorder>
+    <skos:prefLabel xml:lang="en">1.5</skos:prefLabel>
     <skos:inScheme>
-      <skos:ConceptScheme rdf:about="http://isaw-demo.opentechstrategies.com/d706a71b-3c73-4b86-acab-f1811bb8ecc8">
+      <skos:ConceptScheme rdf:about="http://localhost/d706a71b-3c73-4b86-acab-f1811bb8ecc8">
         <dcterms:title>Dig areas</dcterms:title>
       </skos:ConceptScheme>
     </skos:inScheme>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/d2e1947c-d9a2-4a8b-abc6-1e11a2ff8f7f">
-    <skos:prefLabel xml:lang="en">1.4</skos:prefLabel>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/d2e1947c-d9a2-4a8b-abc6-1e11a2ff8f7f</dcterms:identifier>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
-    <skos:definition xml:lang="en">Open courtyard area south and east of house 1.3</skos:definition>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</arches:sortorder>
-  </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/903ca032-f1a8-481d-a6ea-614320dd6fb1">
-    <skos:prefLabel xml:lang="en">0.0</skos:prefLabel>
-    <skos:definition xml:lang="en">Artificial area for all surface finds</skos:definition>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</arches:sortorder>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/903ca032-f1a8-481d-a6ea-614320dd6fb1</dcterms:identifier>
-  </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/d62e41fd-4a41-4a2d-aec1-2c2b44fd1621">
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
-    <skos:definition xml:lang="en">Dig area for building B13</skos:definition>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/d62e41fd-4a41-4a2d-aec1-2c2b44fd1621</dcterms:identifier>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</arches:sortorder>
-    <skos:prefLabel xml:lang="en">8.2</skos:prefLabel>
-  </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/d178157e-5aca-480c-b6b0-83d476416316">
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">18</arches:sortorder>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/d178157e-5aca-480c-b6b0-83d476416316</dcterms:identifier>
-    <skos:definition xml:lang="en">Surface finds from area 6</skos:definition>
-    <skos:prefLabel xml:lang="en">6.0</skos:prefLabel>
-  </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/d1d2f6f8-fac6-44de-9d4e-bd7266a6801a">
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">13</arches:sortorder>
-    <skos:definition xml:lang="en">Pyramid</skos:definition>
-    <skos:prefLabel xml:lang="en">3.1</skos:prefLabel>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/d1d2f6f8-fac6-44de-9d4e-bd7266a6801a</dcterms:identifier>
-  </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/07055446-d951-4764-9a4b-ec862a56f277">
-    <skos:prefLabel xml:lang="en">2.1</skos:prefLabel>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</arches:sortorder>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/07055446-d951-4764-9a4b-ec862a56f277</dcterms:identifier>
-    <skos:definition xml:lang="en">Dig area of building B1</skos:definition>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
-  </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/d7d856ed-4b77-464b-a6d6-fff021cdbd4a">
-    <skos:definition xml:lang="en">Dig area of building B6</skos:definition>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</arches:sortorder>
-    <skos:prefLabel xml:lang="en">2.2</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/d7d856ed-4b77-464b-a6d6-fff021cdbd4a</dcterms:identifier>
-  </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/5c776772-7130-46b2-b257-5f9180b6031e">
-    <skos:prefLabel xml:lang="en">2.7</skos:prefLabel>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/5c776772-7130-46b2-b257-5f9180b6031e</dcterms:identifier>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
-    <skos:definition xml:lang="en">Painting Survey 2015 - Building 21</skos:definition>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</arches:sortorder>
-  </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/6f419a73-81c4-4523-98c1-5f0c590d33de">
-    <skos:definition xml:lang="en">Dig area of the temple</skos:definition>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">14</arches:sortorder>
-    <skos:prefLabel xml:lang="en">4.1</skos:prefLabel>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/6f419a73-81c4-4523-98c1-5f0c590d33de</dcterms:identifier>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
-  </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/297e1e88-9ec5-40e7-b36b-7d9adbe057a5">
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</arches:sortorder>
-    <skos:prefLabel xml:lang="en">4.2</skos:prefLabel>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/297e1e88-9ec5-40e7-b36b-7d9adbe057a5</dcterms:identifier>
-    <skos:definition xml:lang="en">Dig area of a possible temple gate excavated in 2006</skos:definition>
-  </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/679c97ea-786e-4db4-8edb-189fff5748c0">
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</arches:sortorder>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/679c97ea-786e-4db4-8edb-189fff5748c0</dcterms:identifier>
-    <skos:definition xml:lang="en">Area of structures cleaned in 2004</skos:definition>
-    <skos:prefLabel xml:lang="en">1.1</skos:prefLabel>
-  </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/2d2aafc3-1960-4794-935a-49d68bc0b38c">
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">19</arches:sortorder>
-    <skos:prefLabel xml:lang="en">8.1</skos:prefLabel>
-    <skos:definition xml:lang="en">Dig area for building B10</skos:definition>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/2d2aafc3-1960-4794-935a-49d68bc0b38c</dcterms:identifier>
-  </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/8569ca76-e50b-483a-bfd7-7896eea212fb">
-    <skos:definition xml:lang="en">Painting Survey 2015- Building 12</skos:definition>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/8569ca76-e50b-483a-bfd7-7896eea212fb</dcterms:identifier>
+  <skos:Concept rdf:about="http://localhost/8569ca76-e50b-483a-bfd7-7896eea212fb">
     <skos:prefLabel xml:lang="en">2.5</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
     <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</arches:sortorder>
+    <skos:definition xml:lang="en">Painting Survey 2015- Building 12</skos:definition>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/dig-areas/#8569ca76-e50b-483a-bfd7-7896eea212fb</dcterms:identifier>
+    <skos:inScheme rdf:resource="http://localhost/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/c100f9a4-a1d9-4c49-9c1c-ad5f99d0956a">
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">17</arches:sortorder>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/c100f9a4-a1d9-4c49-9c1c-ad5f99d0956a</dcterms:identifier>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
-    <skos:prefLabel xml:lang="en">5.1</skos:prefLabel>
-    <skos:definition xml:lang="en">Test trench of a magnetometric anomaly 2005</skos:definition>
+  <skos:Concept rdf:about="http://localhost/5c776772-7130-46b2-b257-5f9180b6031e">
+    <skos:definition xml:lang="en">Painting Survey 2015 - Building 21</skos:definition>
+    <skos:prefLabel xml:lang="en">2.7</skos:prefLabel>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</arches:sortorder>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/dig-areas/#5c776772-7130-46b2-b257-5f9180b6031e</dcterms:identifier>
+    <skos:inScheme rdf:resource="http://localhost/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/db536876-6be3-4ead-885b-181bba075f07">
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11</arches:sortorder>
-    <skos:prefLabel xml:lang="en">2.6</skos:prefLabel>
-    <skos:definition xml:lang="en">Painting Survey 2015 - Building 20</skos:definition>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/db536876-6be3-4ead-885b-181bba075f07</dcterms:identifier>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
+  <skos:Concept rdf:about="http://localhost/07055446-d951-4764-9a4b-ec862a56f277">
+    <skos:prefLabel xml:lang="en">2.1</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://localhost/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</arches:sortorder>
+    <skos:definition xml:lang="en">Dig area of building B1</skos:definition>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/dig-areas/#07055446-d951-4764-9a4b-ec862a56f277</dcterms:identifier>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/93d179b3-11f0-41af-9e38-89fade5a252d">
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
-    <skos:prefLabel xml:lang="en">2.3</skos:prefLabel>
-    <skos:definition xml:lang="en">Dig area of building B7</skos:definition>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/93d179b3-11f0-41af-9e38-89fade5a252d</dcterms:identifier>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</arches:sortorder>
+  <skos:Concept rdf:about="http://localhost/2d2aafc3-1960-4794-935a-49d68bc0b38c">
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/dig-areas/#2d2aafc3-1960-4794-935a-49d68bc0b38c</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">19</arches:sortorder>
+    <skos:definition xml:lang="en">Dig area for building B10</skos:definition>
+    <skos:prefLabel xml:lang="en">8.1</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://localhost/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/45b7fcfb-f0d0-47e4-9343-f958e1f24129">
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/45b7fcfb-f0d0-47e4-9343-f958e1f24129</dcterms:identifier>
+  <skos:Concept rdf:about="http://localhost/45b7fcfb-f0d0-47e4-9343-f958e1f24129">
     <skos:definition xml:lang="en">Dig area for building B16</skos:definition>
     <skos:prefLabel xml:lang="en">2.4</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
+    <skos:inScheme rdf:resource="http://localhost/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/dig-areas/#45b7fcfb-f0d0-47e4-9343-f958e1f24129</dcterms:identifier>
     <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</arches:sortorder>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/1d082628-8b13-429f-a85a-5c6877c9be9c">
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/1d082628-8b13-429f-a85a-5c6877c9be9c</dcterms:identifier>
-    <skos:definition xml:lang="en">Dig area for University of Reading excavation 2012</skos:definition>
-    <skos:prefLabel xml:lang="en">1.5</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</arches:sortorder>
+  <skos:Concept rdf:about="http://localhost/903ca032-f1a8-481d-a6ea-614320dd6fb1">
+    <skos:prefLabel xml:lang="en">0.0</skos:prefLabel>
+    <skos:definition xml:lang="en">Artificial area for all surface finds</skos:definition>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</arches:sortorder>
+    <skos:inScheme rdf:resource="http://localhost/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/dig-areas/#903ca032-f1a8-481d-a6ea-614320dd6fb1</dcterms:identifier>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/a361a9c4-acde-48e7-b24b-9540226bb03f">
-    <skos:prefLabel xml:lang="en">1.2</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/a361a9c4-acde-48e7-b24b-9540226bb03f</dcterms:identifier>
-    <skos:definition xml:lang="en">East-West oriented street defined and cleaned in 2004; excavated in 2007</skos:definition>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</arches:sortorder>
+  <skos:Concept rdf:about="http://localhost/297e1e88-9ec5-40e7-b36b-7d9adbe057a5">
+    <skos:inScheme rdf:resource="http://localhost/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/dig-areas/#297e1e88-9ec5-40e7-b36b-7d9adbe057a5</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</arches:sortorder>
+    <skos:prefLabel xml:lang="en">4.2</skos:prefLabel>
+    <skos:definition xml:lang="en">Dig area of a possible temple gate excavated in 2006</skos:definition>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/bb3fda69-868f-4e51-a0d7-cd12c98c591d">
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
+  <skos:Concept rdf:about="http://localhost/db536876-6be3-4ead-885b-181bba075f07">
+    <skos:prefLabel xml:lang="en">2.6</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://localhost/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
+    <skos:definition xml:lang="en">Painting Survey 2015 - Building 20</skos:definition>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/dig-areas/#db536876-6be3-4ead-885b-181bba075f07</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11</arches:sortorder>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/d62e41fd-4a41-4a2d-aec1-2c2b44fd1621">
+    <skos:inScheme rdf:resource="http://localhost/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</arches:sortorder>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/dig-areas/#d62e41fd-4a41-4a2d-aec1-2c2b44fd1621</dcterms:identifier>
+    <skos:prefLabel xml:lang="en">8.2</skos:prefLabel>
+    <skos:definition xml:lang="en">Dig area for building B13</skos:definition>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/d178157e-5aca-480c-b6b0-83d476416316">
+    <skos:definition xml:lang="en">Surface finds from area 6</skos:definition>
+    <skos:inScheme rdf:resource="http://localhost/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">18</arches:sortorder>
+    <skos:prefLabel xml:lang="en">6.0</skos:prefLabel>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/dig-areas/#d178157e-5aca-480c-b6b0-83d476416316</dcterms:identifier>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/679c97ea-786e-4db4-8edb-189fff5748c0">
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/dig-areas/#679c97ea-786e-4db4-8edb-189fff5748c0</dcterms:identifier>
+    <skos:prefLabel xml:lang="en">1.1</skos:prefLabel>
+    <skos:definition xml:lang="en">Area of structures cleaned in 2004</skos:definition>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</arches:sortorder>
+    <skos:inScheme rdf:resource="http://localhost/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/6f419a73-81c4-4523-98c1-5f0c590d33de">
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/dig-areas/#6f419a73-81c4-4523-98c1-5f0c590d33de</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">14</arches:sortorder>
+    <skos:prefLabel xml:lang="en">4.1</skos:prefLabel>
+    <skos:definition xml:lang="en">Dig area of the temple</skos:definition>
+    <skos:inScheme rdf:resource="http://localhost/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/d7d856ed-4b77-464b-a6d6-fff021cdbd4a">
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/dig-areas/#d7d856ed-4b77-464b-a6d6-fff021cdbd4a</dcterms:identifier>
+    <skos:prefLabel xml:lang="en">2.2</skos:prefLabel>
+    <skos:definition xml:lang="en">Dig area of building B6</skos:definition>
+    <skos:inScheme rdf:resource="http://localhost/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</arches:sortorder>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/bb3fda69-868f-4e51-a0d7-cd12c98c591d">
+    <skos:inScheme rdf:resource="http://localhost/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
+    <skos:prefLabel xml:lang="en">1.3</skos:prefLabel>
     <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</arches:sortorder>
     <skos:definition xml:lang="en">Dig area of building B2 excavated in 2005-2006</skos:definition>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/bb3fda69-868f-4e51-a0d7-cd12c98c591d</dcterms:identifier>
-    <skos:prefLabel xml:lang="en">1.3</skos:prefLabel>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/dig-areas/#bb3fda69-868f-4e51-a0d7-cd12c98c591d</dcterms:identifier>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/6b6c7183-3364-4743-814a-c2cf2b6bdc63">
+    <skos:definition xml:lang="en">tdb</skos:definition>
+    <skos:inScheme rdf:resource="http://localhost/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">16</arches:sortorder>
+    <skos:prefLabel xml:lang="en">4.3</skos:prefLabel>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/dig-areas/#6b6c7183-3364-4743-814a-c2cf2b6bdc63</dcterms:identifier>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/c100f9a4-a1d9-4c49-9c1c-ad5f99d0956a">
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">17</arches:sortorder>
+    <skos:inScheme rdf:resource="http://localhost/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
+    <skos:definition xml:lang="en">Test trench of a magnetometric anomaly 2005</skos:definition>
+    <skos:prefLabel xml:lang="en">5.1</skos:prefLabel>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/dig-areas/#c100f9a4-a1d9-4c49-9c1c-ad5f99d0956a</dcterms:identifier>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/a361a9c4-acde-48e7-b24b-9540226bb03f">
+    <skos:inScheme rdf:resource="http://localhost/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</arches:sortorder>
+    <skos:prefLabel xml:lang="en">1.2</skos:prefLabel>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/dig-areas/#a361a9c4-acde-48e7-b24b-9540226bb03f</dcterms:identifier>
+    <skos:definition xml:lang="en">East-West oriented street defined and cleaned in 2004; excavated in 2007</skos:definition>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/d2e1947c-d9a2-4a8b-abc6-1e11a2ff8f7f">
+    <skos:inScheme rdf:resource="http://localhost/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/dig-areas/#d2e1947c-d9a2-4a8b-abc6-1e11a2ff8f7f</dcterms:identifier>
+    <skos:definition xml:lang="en">Open courtyard area south and east of house 1.3</skos:definition>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</arches:sortorder>
+    <skos:prefLabel xml:lang="en">1.4</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/d2bec273-6c87-5eee-a3e8-4ecfa0554588">
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/dig-areas/#d2bec273-6c87-5eee-a3e8-4ecfa0554588</dcterms:identifier>
+    <skos:definition xml:lang="en">Whole area 11 for survey</skos:definition>
+    <skos:prefLabel xml:lang="en">11</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://localhost/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">21</arches:sortorder>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/93d179b3-11f0-41af-9e38-89fade5a252d">
+    <skos:definition xml:lang="en">Dig area of building B7</skos:definition>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/dig-areas/#93d179b3-11f0-41af-9e38-89fade5a252d</dcterms:identifier>
+    <skos:prefLabel xml:lang="en">2.3</skos:prefLabel>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</arches:sortorder>
+    <skos:inScheme rdf:resource="http://localhost/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/d1d2f6f8-fac6-44de-9d4e-bd7266a6801a">
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/dig-areas/#d1d2f6f8-fac6-44de-9d4e-bd7266a6801a</dcterms:identifier>
+    <skos:prefLabel xml:lang="en">3.1</skos:prefLabel>
+    <skos:definition xml:lang="en">Pyramid</skos:definition>
+    <skos:inScheme rdf:resource="http://localhost/d706a71b-3c73-4b86-acab-f1811bb8ecc8"/>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">13</arches:sortorder>
   </skos:Concept>
 </rdf:RDF>

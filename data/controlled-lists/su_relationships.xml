@@ -1,106 +1,106 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rdf:RDF
-  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
   xmlns:dcterms="http://purl.org/dc/terms/"
-  xmlns:arches="http://isaw-demo.opentechstrategies.com/"
+  xmlns:arches="http://localhost/"
   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
 >
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/26294959-433f-40b3-b5b3-de37867e68dd">
-    <skos:hiddenLabel xml:lang="en">Cut by</skos:hiddenLabel>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</arches:sortorder>
-    <skos:prefLabel xml:lang="en">Cuts</skos:prefLabel>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/26294959-433f-40b3-b5b3-de37867e68dd</dcterms:identifier>
+  <skos:Concept rdf:about="http://localhost/f15436f1-db33-4bb0-931b-232d17fbf577">
+    <skos:prefLabel xml:lang="en">Equals</skos:prefLabel>
     <skos:inScheme>
-      <skos:ConceptScheme rdf:about="http://isaw-demo.opentechstrategies.com/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176">
+      <skos:ConceptScheme rdf:about="http://localhost/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176">
         <dcterms:title>SU relationships</dcterms:title>
       </skos:ConceptScheme>
     </skos:inScheme>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/su-relationships/#f15436f1-db33-4bb0-931b-232d17fbf577</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</arches:sortorder>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/cd7237ad-6a04-46d5-8246-c8152bc3f55e">
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/cd7237ad-6a04-46d5-8246-c8152bc3f55e</dcterms:identifier>
-    <skos:hiddenLabel xml:lang="en">Earlier than</skos:hiddenLabel>
-    <skos:prefLabel xml:lang="en">Later than</skos:prefLabel>
+  <skos:Concept rdf:about="http://localhost/cd7237ad-6a04-46d5-8246-c8152bc3f55e">
+    <skos:note xml:lang="en">Inverse: Earlier than</skos:note>
+    <skos:inScheme rdf:resource="http://localhost/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
     <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">13</arches:sortorder>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
+    <skos:prefLabel xml:lang="en">Later than</skos:prefLabel>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/su-relationships/#cd7237ad-6a04-46d5-8246-c8152bc3f55e</dcterms:identifier>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/c76dcf82-6aa8-4311-b1c7-59da5345636a">
-    <skos:prefLabel xml:lang="en">Abutted by</skos:prefLabel>
-    <skos:hiddenLabel xml:lang="en">Abuts</skos:hiddenLabel>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/c76dcf82-6aa8-4311-b1c7-59da5345636a</dcterms:identifier>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</arches:sortorder>
-  </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/6ea35a85-3416-449a-9044-60157b2d35da">
+  <skos:Concept rdf:about="http://localhost/6ea35a85-3416-449a-9044-60157b2d35da">
     <skos:prefLabel xml:lang="en">Fills</skos:prefLabel>
-    <skos:hiddenLabel xml:lang="en">Filled by</skos:hiddenLabel>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
+    <skos:inScheme rdf:resource="http://localhost/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
     <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</arches:sortorder>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/6ea35a85-3416-449a-9044-60157b2d35da</dcterms:identifier>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/su-relationships/#6ea35a85-3416-449a-9044-60157b2d35da</dcterms:identifier>
+    <skos:note xml:lang="en">Inverse: Filled by</skos:note>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/28dea3d8-b820-4d5e-857d-1c9440895b1e">
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/28dea3d8-b820-4d5e-857d-1c9440895b1e</dcterms:identifier>
+  <skos:Concept rdf:about="http://localhost/28dea3d8-b820-4d5e-857d-1c9440895b1e">
     <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</arches:sortorder>
-    <skos:hiddenLabel xml:lang="en">Abutted by</skos:hiddenLabel>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/su-relationships/#28dea3d8-b820-4d5e-857d-1c9440895b1e</dcterms:identifier>
+    <skos:note xml:lang="en">Inverse: Abutted by</skos:note>
+    <skos:inScheme rdf:resource="http://localhost/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
     <skos:prefLabel xml:lang="en">Abuts</skos:prefLabel>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/cf154d3b-04d8-4e03-8b32-e2da8c73e766">
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/cf154d3b-04d8-4e03-8b32-e2da8c73e766</dcterms:identifier>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
-    <skos:prefLabel xml:lang="en">Below</skos:prefLabel>
-    <skos:hiddenLabel xml:lang="en">Above</skos:hiddenLabel>
+  <skos:Concept rdf:about="http://localhost/26294959-433f-40b3-b5b3-de37867e68dd">
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/su-relationships/#26294959-433f-40b3-b5b3-de37867e68dd</dcterms:identifier>
+    <skos:inScheme rdf:resource="http://localhost/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</arches:sortorder>
+    <skos:note xml:lang="en">Inverse: Cut by</skos:note>
+    <skos:prefLabel xml:lang="en">Cuts</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/c76dcf82-6aa8-4311-b1c7-59da5345636a">
+    <skos:prefLabel xml:lang="en">Abutted by</skos:prefLabel>
+    <skos:note xml:lang="en">Inverse: Abuts</skos:note>
+    <skos:inScheme rdf:resource="http://localhost/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</arches:sortorder>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/su-relationships/#c76dcf82-6aa8-4311-b1c7-59da5345636a</dcterms:identifier>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/c0f3ba9e-8f1e-48ab-b9a1-05c0178928af">
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/su-relationships/#c0f3ba9e-8f1e-48ab-b9a1-05c0178928af</dcterms:identifier>
+    <skos:inScheme rdf:resource="http://localhost/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
+    <skos:prefLabel xml:lang="en">Associated with</skos:prefLabel>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</arches:sortorder>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/cf154d3b-04d8-4e03-8b32-e2da8c73e766">
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/su-relationships/#cf154d3b-04d8-4e03-8b32-e2da8c73e766</dcterms:identifier>
+    <skos:note xml:lang="en">Inverse: Above</skos:note>
+    <skos:inScheme rdf:resource="http://localhost/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
     <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</arches:sortorder>
+    <skos:prefLabel xml:lang="en">Below</skos:prefLabel>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/ec0ab6e2-8dcf-48b7-8474-91a4176f0aba">
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
-    <skos:prefLabel xml:lang="en">Filled by</skos:prefLabel>
-    <skos:hiddenLabel xml:lang="en">Fills</skos:hiddenLabel>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11</arches:sortorder>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/ec0ab6e2-8dcf-48b7-8474-91a4176f0aba</dcterms:identifier>
-  </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/6bf9265c-9ece-4741-aae6-8d06ef5eb3ad">
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/6bf9265c-9ece-4741-aae6-8d06ef5eb3ad</dcterms:identifier>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
-    <skos:prefLabel xml:lang="en">Above</skos:prefLabel>
-    <skos:hiddenLabel xml:lang="en">Below</skos:hiddenLabel>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</arches:sortorder>
-  </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/a4b8d275-ed11-4e4c-b2ca-a3f8f04a7323">
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
+  <skos:Concept rdf:about="http://localhost/a4b8d275-ed11-4e4c-b2ca-a3f8f04a7323">
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/su-relationships/#a4b8d275-ed11-4e4c-b2ca-a3f8f04a7323</dcterms:identifier>
     <skos:prefLabel xml:lang="en">Cut by</skos:prefLabel>
     <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</arches:sortorder>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/a4b8d275-ed11-4e4c-b2ca-a3f8f04a7323</dcterms:identifier>
-    <skos:hiddenLabel xml:lang="en">Cuts</skos:hiddenLabel>
+    <skos:note xml:lang="en">Inverse: Cuts</skos:note>
+    <skos:inScheme rdf:resource="http://localhost/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/c0f3ba9e-8f1e-48ab-b9a1-05c0178928af">
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</arches:sortorder>
-    <skos:prefLabel xml:lang="en">Associated with</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/c0f3ba9e-8f1e-48ab-b9a1-05c0178928af</dcterms:identifier>
+  <skos:Concept rdf:about="http://localhost/6bf9265c-9ece-4741-aae6-8d06ef5eb3ad">
+    <skos:inScheme rdf:resource="http://localhost/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
+    <skos:prefLabel xml:lang="en">Above</skos:prefLabel>
+    <skos:note xml:lang="en">Inverse: Below</skos:note>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</arches:sortorder>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/su-relationships/#6bf9265c-9ece-4741-aae6-8d06ef5eb3ad</dcterms:identifier>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/f15436f1-db33-4bb0-931b-232d17fbf577">
-    <skos:prefLabel xml:lang="en">Equals</skos:prefLabel>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/f15436f1-db33-4bb0-931b-232d17fbf577</dcterms:identifier>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</arches:sortorder>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
-  </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/a94b6e5e-fe98-42fd-b264-53c3d4ac4456">
+  <skos:Concept rdf:about="http://localhost/a94b6e5e-fe98-42fd-b264-53c3d4ac4456">
+    <skos:inScheme rdf:resource="http://localhost/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
     <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</arches:sortorder>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/su-relationships/#a94b6e5e-fe98-42fd-b264-53c3d4ac4456</dcterms:identifier>
+    <skos:note xml:lang="en">Inverse: Later than</skos:note>
     <skos:prefLabel xml:lang="en">Earlier than</skos:prefLabel>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/a94b6e5e-fe98-42fd-b264-53c3d4ac4456</dcterms:identifier>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
-    <skos:hiddenLabel xml:lang="en">Later than</skos:hiddenLabel>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/ebdc65bb-cf64-4690-ad57-bfa6dc1e0f09">
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</arches:sortorder>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/ebdc65bb-cf64-4690-ad57-bfa6dc1e0f09</dcterms:identifier>
+  <skos:Concept rdf:about="http://localhost/ebdc65bb-cf64-4690-ad57-bfa6dc1e0f09">
+    <skos:inScheme rdf:resource="http://localhost/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
     <skos:prefLabel xml:lang="en">Contemporary</skos:prefLabel>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/su-relationships/#ebdc65bb-cf64-4690-ad57-bfa6dc1e0f09</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</arches:sortorder>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/4bc3c1d0-4056-4476-adf7-d684a72fe8fd">
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/4bc3c1d0-4056-4476-adf7-d684a72fe8fd</dcterms:identifier>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</arches:sortorder>
+  <skos:Concept rdf:about="http://localhost/4bc3c1d0-4056-4476-adf7-d684a72fe8fd">
+    <skos:inScheme rdf:resource="http://localhost/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/su-relationships/#4bc3c1d0-4056-4476-adf7-d684a72fe8fd</dcterms:identifier>
     <skos:prefLabel xml:lang="en">Bonded with</skos:prefLabel>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</arches:sortorder>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/ec0ab6e2-8dcf-48b7-8474-91a4176f0aba">
+    <skos:prefLabel xml:lang="en">Filled by</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://localhost/4bd89875-48ca-4d7a-8c6d-3c3db0bfd176"/>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11</arches:sortorder>
+    <skos:note xml:lang="en">Inverse: Fills</skos:note>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/su-relationships/#ec0ab6e2-8dcf-48b7-8474-91a4176f0aba</dcterms:identifier>
   </skos:Concept>
 </rdf:RDF>

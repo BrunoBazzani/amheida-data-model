@@ -76,3 +76,14 @@
 .acl-tree-label { fill: var(--md-default-fg-color); }
 .acl-parent .acl-tree-label { font-weight: 700; }
 .acl-tree-count, .acl-tree-def { fill: var(--md-default-fg-color--light); }
+
+/* Arches controlled lists: item targeted by the URI fragment (#<item uuid>) */
+.acl-target-band { fill: var(--md-accent-fg-color--transparent); }
+.acl-target .acl-tree-label { font-weight: 700; }
+.acl-table tr[id] { scroll-margin-top: 5rem; }
+.acl-uri code { font-size: 0.75em; color: var(--md-default-fg-color--light); background: none; }
+.acl-table td:last-child { white-space: nowrap; }
+.acl-tree-uri { fill: var(--md-default-fg-color--lighter); font-family: var(--md-code-font-family); font-size: 11px; }
+.acl-tree-uri:hover { fill: var(--md-typeset-a-color); }
+.acl-table tr:target td { background-color: var(--md-accent-fg-color--transparent); }
+.acl-table tr:target td:first-child { font-weight: 700; }

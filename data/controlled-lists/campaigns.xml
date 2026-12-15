@@ -1,114 +1,159 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rdf:RDF
-  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
-  xmlns:arches="http://isaw-demo.opentechstrategies.com/"
-  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
   xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:arches="http://localhost/"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
 >
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/cc0bd26b-4949-4a1e-b53a-1249a0fd4751">
-    <skos:prefLabel xml:lang="en">A15</skos:prefLabel>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/cc0bd26b-4949-4a1e-b53a-1249a0fd4751</dcterms:identifier>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11</arches:sortorder>
+  <skos:Concept rdf:about="http://localhost/cc0bd26b-4949-4a1e-b53a-1249a0fd4751">
     <skos:inScheme>
-      <skos:ConceptScheme rdf:about="http://isaw-demo.opentechstrategies.com/54c51034-10ca-41e4-bc24-acfc812aaf3c">
+      <skos:ConceptScheme rdf:about="http://localhost/54c51034-10ca-41e4-bc24-acfc812aaf3c">
         <dcterms:title>Campaigns</dcterms:title>
       </skos:ConceptScheme>
     </skos:inScheme>
+    <skos:definition xml:lang="en">Excavation 2015</skos:definition>
+    <skos:prefLabel xml:lang="en">A15</skos:prefLabel>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/campaigns/#cc0bd26b-4949-4a1e-b53a-1249a0fd4751</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">13</arches:sortorder>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/d60b1c18-2ac9-4c89-b69d-a0a164e3fa6e">
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">14</arches:sortorder>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
-    <skos:prefLabel xml:lang="en">A19</skos:prefLabel>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/d60b1c18-2ac9-4c89-b69d-a0a164e3fa6e</dcterms:identifier>
+  <skos:Concept rdf:about="http://localhost/d819e7db-a1e7-576d-934b-717c4653f6fd">
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/campaigns/#d819e7db-a1e7-576d-934b-717c4653f6fd</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</arches:sortorder>
+    <skos:definition xml:lang="en">Survey 2003</skos:definition>
+    <skos:inScheme rdf:resource="http://localhost/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
+    <skos:prefLabel xml:lang="en">A03</skos:prefLabel>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/fca02bad-ecae-44ab-87f9-05a4f5274517">
-    <skos:prefLabel xml:lang="en">A13</skos:prefLabel>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</arches:sortorder>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/fca02bad-ecae-44ab-87f9-05a4f5274517</dcterms:identifier>
+  <skos:Concept rdf:about="http://localhost/e6b719c5-6574-56e9-ba66-f57ae0c87153">
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/campaigns/#e6b719c5-6574-56e9-ba66-f57ae0c87153</dcterms:identifier>
+    <skos:prefLabel xml:lang="en">A02</skos:prefLabel>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</arches:sortorder>
+    <skos:inScheme rdf:resource="http://localhost/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
+    <skos:definition xml:lang="en">Survey 2002</skos:definition>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/42b68270-ef98-4e3b-b41b-bd0a881a080f">
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/42b68270-ef98-4e3b-b41b-bd0a881a080f</dcterms:identifier>
-    <skos:prefLabel xml:lang="en">A11</skos:prefLabel>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</arches:sortorder>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
-  </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/8cbb6be2-e446-4254-a635-392976a97b82">
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</arches:sortorder>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/8cbb6be2-e446-4254-a635-392976a97b82</dcterms:identifier>
-    <skos:prefLabel xml:lang="en">A09</skos:prefLabel>
-  </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/bbc8cd9a-5de8-4cb2-8407-22339ce6ef0f">
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
-    <skos:prefLabel xml:lang="en">A23</skos:prefLabel>
+  <skos:Concept rdf:about="http://localhost/d60b1c18-2ac9-4c89-b69d-a0a164e3fa6e">
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/campaigns/#d60b1c18-2ac9-4c89-b69d-a0a164e3fa6e</dcterms:identifier>
+    <skos:definition xml:lang="en">Study season 2019</skos:definition>
     <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">16</arches:sortorder>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/bbc8cd9a-5de8-4cb2-8407-22339ce6ef0f</dcterms:identifier>
+    <skos:inScheme rdf:resource="http://localhost/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
+    <skos:prefLabel xml:lang="en">A19</skos:prefLabel>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/85989cf8-a775-4d93-80da-f2155d0fd923">
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
+  <skos:Concept rdf:about="http://localhost/eef8d134-ca2c-45a9-9de4-7d9ea7c8b898">
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</arches:sortorder>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/campaigns/#eef8d134-ca2c-45a9-9de4-7d9ea7c8b898</dcterms:identifier>
+    <skos:definition xml:lang="en">Excavation 2006</skos:definition>
+    <skos:inScheme rdf:resource="http://localhost/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
+    <skos:prefLabel xml:lang="en">A06</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/1678b1cd-b345-4e6d-8664-e15e2276ebcb">
+    <skos:prefLabel xml:lang="en">A10</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://localhost/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</arches:sortorder>
+    <skos:definition xml:lang="en">Excavation 2010</skos:definition>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/campaigns/#1678b1cd-b345-4e6d-8664-e15e2276ebcb</dcterms:identifier>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/85989cf8-a775-4d93-80da-f2155d0fd923">
+    <skos:definition xml:lang="en">Excavation 2007</skos:definition>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</arches:sortorder>
     <skos:prefLabel xml:lang="en">A07</skos:prefLabel>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</arches:sortorder>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/85989cf8-a775-4d93-80da-f2155d0fd923</dcterms:identifier>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/campaigns/#85989cf8-a775-4d93-80da-f2155d0fd923</dcterms:identifier>
+    <skos:inScheme rdf:resource="http://localhost/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/29366ab7-7a8c-4021-9148-e302eb34d573">
+  <skos:Concept rdf:about="http://localhost/bbc8cd9a-5de8-4cb2-8407-22339ce6ef0f">
+    <skos:inScheme rdf:resource="http://localhost/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">18</arches:sortorder>
+    <skos:definition xml:lang="en">Excavation 2023</skos:definition>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/campaigns/#bbc8cd9a-5de8-4cb2-8407-22339ce6ef0f</dcterms:identifier>
+    <skos:prefLabel xml:lang="en">A23</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/66399ca5-7968-5a66-b5c2-ffa6bacbf7f3">
+    <skos:prefLabel xml:lang="en">A24</skos:prefLabel>
+    <skos:definition xml:lang="en">Study season 2024</skos:definition>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">19</arches:sortorder>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/campaigns/#66399ca5-7968-5a66-b5c2-ffa6bacbf7f3</dcterms:identifier>
+    <skos:inScheme rdf:resource="http://localhost/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/fd43b95e-8c55-46a5-a3a6-7084db5884ad">
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">14</arches:sortorder>
+    <skos:inScheme rdf:resource="http://localhost/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/campaigns/#fd43b95e-8c55-46a5-a3a6-7084db5884ad</dcterms:identifier>
+    <skos:prefLabel xml:lang="en">A17</skos:prefLabel>
+    <skos:definition xml:lang="en">Study season 2017</skos:definition>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/29366ab7-7a8c-4021-9148-e302eb34d573">
     <skos:prefLabel xml:lang="en">A14</skos:prefLabel>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/29366ab7-7a8c-4021-9148-e302eb34d573</dcterms:identifier>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</arches:sortorder>
+    <skos:definition xml:lang="en">Excavation 2014</skos:definition>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/campaigns/#29366ab7-7a8c-4021-9148-e302eb34d573</dcterms:identifier>
+    <skos:inScheme rdf:resource="http://localhost/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</arches:sortorder>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/9a8d0994-656e-44b3-91d2-6fd1ae1eb956">
+  <skos:Concept rdf:about="http://localhost/9a8d0994-656e-44b3-91d2-6fd1ae1eb956">
+    <skos:definition xml:lang="en">Study season 2022</skos:definition>
     <skos:prefLabel xml:lang="en">A22</skos:prefLabel>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/9a8d0994-656e-44b3-91d2-6fd1ae1eb956</dcterms:identifier>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">17</arches:sortorder>
+    <skos:inScheme rdf:resource="http://localhost/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/campaigns/#9a8d0994-656e-44b3-91d2-6fd1ae1eb956</dcterms:identifier>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/ddccfc80-3f5a-4530-ac69-217d593f673d">
+    <skos:definition xml:lang="en">Excavation 2004</skos:definition>
+    <skos:prefLabel xml:lang="en">A04</skos:prefLabel>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</arches:sortorder>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/campaigns/#ddccfc80-3f5a-4530-ac69-217d593f673d</dcterms:identifier>
+    <skos:inScheme rdf:resource="http://localhost/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/463200d5-6597-4684-bd44-4aa03e0e941d">
+    <skos:definition xml:lang="en">Excavation 2008</skos:definition>
+    <skos:prefLabel xml:lang="en">A08</skos:prefLabel>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</arches:sortorder>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/campaigns/#463200d5-6597-4684-bd44-4aa03e0e941d</dcterms:identifier>
+    <skos:inScheme rdf:resource="http://localhost/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/fca02bad-ecae-44ab-87f9-05a4f5274517">
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/campaigns/#fca02bad-ecae-44ab-87f9-05a4f5274517</dcterms:identifier>
+    <skos:definition xml:lang="en">Excavation 2013</skos:definition>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11</arches:sortorder>
+    <skos:inScheme rdf:resource="http://localhost/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
+    <skos:prefLabel xml:lang="en">A13</skos:prefLabel>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/e1daf4ce-1d03-445b-b119-1e2b0a83e6e8">
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/campaigns/#e1daf4ce-1d03-445b-b119-1e2b0a83e6e8</dcterms:identifier>
+    <skos:definition xml:lang="en">Excavation 2012</skos:definition>
+    <skos:prefLabel xml:lang="en">A12</skos:prefLabel>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</arches:sortorder>
+    <skos:inScheme rdf:resource="http://localhost/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/42b68270-ef98-4e3b-b41b-bd0a881a080f">
+    <skos:inScheme rdf:resource="http://localhost/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
+    <skos:prefLabel xml:lang="en">A11</skos:prefLabel>
+    <skos:definition xml:lang="en">Excavation 2011</skos:definition>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/campaigns/#42b68270-ef98-4e3b-b41b-bd0a881a080f</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</arches:sortorder>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/fdb8c081-df0e-515b-a0ed-a26390cad32e">
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/campaigns/#fdb8c081-df0e-515b-a0ed-a26390cad32e</dcterms:identifier>
+    <skos:prefLabel xml:lang="en">A26</skos:prefLabel>
+    <skos:inScheme rdf:resource="http://localhost/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
+    <skos:definition xml:lang="en">Excavation 2026</skos:definition>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</arches:sortorder>
+  </skos:Concept>
+  <skos:Concept rdf:about="http://localhost/e1596949-0488-4e0d-83fb-f6ec54de515b">
+    <skos:prefLabel xml:lang="en">A18</skos:prefLabel>
+    <skos:definition xml:lang="en">Transfer of small finds to the block house</skos:definition>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/campaigns/#e1596949-0488-4e0d-83fb-f6ec54de515b</dcterms:identifier>
+    <skos:inScheme rdf:resource="http://localhost/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
     <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</arches:sortorder>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/463200d5-6597-4684-bd44-4aa03e0e941d">
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/463200d5-6597-4684-bd44-4aa03e0e941d</dcterms:identifier>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</arches:sortorder>
-    <skos:prefLabel xml:lang="en">A08</skos:prefLabel>
-  </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/eef8d134-ca2c-45a9-9de4-7d9ea7c8b898">
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
-    <skos:prefLabel xml:lang="en">A06</skos:prefLabel>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/eef8d134-ca2c-45a9-9de4-7d9ea7c8b898</dcterms:identifier>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</arches:sortorder>
-  </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/9cee6a27-db9d-41f6-9a65-9320d53f7344">
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/9cee6a27-db9d-41f6-9a65-9320d53f7344</dcterms:identifier>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</arches:sortorder>
+  <skos:Concept rdf:about="http://localhost/9cee6a27-db9d-41f6-9a65-9320d53f7344">
+    <skos:inScheme rdf:resource="http://localhost/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
     <skos:prefLabel xml:lang="en">A05</skos:prefLabel>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/campaigns/#9cee6a27-db9d-41f6-9a65-9320d53f7344</dcterms:identifier>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</arches:sortorder>
+    <skos:definition xml:lang="en">Excavation 2005</skos:definition>
   </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/ddccfc80-3f5a-4530-ac69-217d593f673d">
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</arches:sortorder>
-    <skos:prefLabel xml:lang="en">A04</skos:prefLabel>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/ddccfc80-3f5a-4530-ac69-217d593f673d</dcterms:identifier>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
-  </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/fd43b95e-8c55-46a5-a3a6-7084db5884ad">
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</arches:sortorder>
-    <skos:prefLabel xml:lang="en">A17</skos:prefLabel>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/fd43b95e-8c55-46a5-a3a6-7084db5884ad</dcterms:identifier>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
-  </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/e1daf4ce-1d03-445b-b119-1e2b0a83e6e8">
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</arches:sortorder>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/e1daf4ce-1d03-445b-b119-1e2b0a83e6e8</dcterms:identifier>
-    <skos:prefLabel xml:lang="en">A12</skos:prefLabel>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
-  </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/e1596949-0488-4e0d-83fb-f6ec54de515b">
-    <skos:prefLabel xml:lang="en">A18</skos:prefLabel>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/e1596949-0488-4e0d-83fb-f6ec54de515b</dcterms:identifier>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">13</arches:sortorder>
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
-  </skos:Concept>
-  <skos:Concept rdf:about="http://isaw-demo.opentechstrategies.com/1678b1cd-b345-4e6d-8664-e15e2276ebcb">
-    <skos:inScheme rdf:resource="http://isaw-demo.opentechstrategies.com/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
-    <dcterms:identifier>https://isaw-demo.opentechstrategies.com/plugins/controlled-list-manager/item/1678b1cd-b345-4e6d-8664-e15e2276ebcb</dcterms:identifier>
-    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</arches:sortorder>
-    <skos:prefLabel xml:lang="en">A10</skos:prefLabel>
+  <skos:Concept rdf:about="http://localhost/8cbb6be2-e446-4254-a635-392976a97b82">
+    <skos:inScheme rdf:resource="http://localhost/54c51034-10ca-41e4-bc24-acfc812aaf3c"/>
+    <skos:definition xml:lang="en">Excavation 2009</skos:definition>
+    <arches:sortorder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</arches:sortorder>
+    <skos:prefLabel xml:lang="en">A09</skos:prefLabel>
+    <dcterms:identifier>https://brunobazzani.github.io/amheida-data-model/arches-model/controlled-lists/campaigns/#8cbb6be2-e446-4254-a635-392976a97b82</dcterms:identifier>
   </skos:Concept>
 </rdf:RDF>
