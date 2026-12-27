@@ -1281,6 +1281,16 @@
                 },
                 {
                     "description": null,
+                    "domainnode_id": "23979120-3c97-4fca-94e8-562a2f52102b",
+                    "edgeid": "81ebc927-9c38-400a-8fd0-0ea1f2dfc122",
+                    "graph_id": "4ced4771-1056-462a-918b-e3814738ce11",
+                    "name": null,
+                    "ontologyproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "rangenode_id": "f198bfd2-5620-4a02-a95b-73f4084221b3",
+                    "source_identifier_id": null
+                },
+                {
+                    "description": null,
                     "domainnode_id": "a1899c72-0d9c-493f-83f1-48e7b5242580",
                     "edgeid": "9ed5ee3d-8157-4ac2-b086-d448ac6dae2d",
                     "graph_id": "4ced4771-1056-462a-918b-e3814738ce11",
@@ -2495,7 +2505,7 @@
                     "nodeid": "d60071cb-a034-11f0-9b9b-722f79ec4166",
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
                     "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
-                    "sortorder": 4,
+                    "sortorder": 3,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 },
@@ -2945,6 +2955,29 @@
                     "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E52_Time-Span",
                     "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P4_has_time-span",
                     "sortorder": 5,
+                    "source_identifier_id": null,
+                    "sourcebranchpublication_id": null
+                },
+                {
+                    "alias": "contaminated_remarks",
+                    "config": {},
+                    "datatype": "string",
+                    "description": "Remarks on contamination",
+                    "exportable": false,
+                    "fieldname": null,
+                    "graph_id": "4ced4771-1056-462a-918b-e3814738ce11",
+                    "hascustomalias": false,
+                    "is_collector": false,
+                    "is_immutable": false,
+                    "isrequired": false,
+                    "issearchable": true,
+                    "istopnode": false,
+                    "name": "Contaminated remarks",
+                    "nodegroup_id": "23979120-3c97-4fca-94e8-562a2f52102b",
+                    "nodeid": "f198bfd2-5620-4a02-a95b-73f4084221b3",
+                    "ontologyclass": "http://www.cidoc-crm.org/cidoc-crm/E62_String",
+                    "parentproperty": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note",
+                    "sortorder": 0,
                     "source_identifier_id": null,
                     "sourcebranchpublication_id": null
                 }
