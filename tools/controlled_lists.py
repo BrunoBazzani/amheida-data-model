@@ -40,15 +40,17 @@ DCT = "{http://purl.org/dc/terms/}"
 ARCHES_DOCS_URL = ("https://arches.readthedocs.io/en/stable/developing/"
                    "extension-applications/arches-controlled-lists/")
 
-# Lists ignored entirely (not published, not mentioned): Arches defaults not used here.
+# Lists ignored entirely (not published, not mentioned): Arches defaults not used here,
+# and the old file name of the People list (personal data, see UNPUBLISHED).
 IGNORED = {
     "resource_to_resource_relationship_types",
+    "users",
 }
 
 # Lists mentioned on the overview page but not published (personal data).
 UNPUBLISHED = {
-    "users": ("Users", "people referenced in the records. It is used by the resource "
-                       "models, but its values are not published here, as they are personal data."),
+    "people": ("People", "people referenced in the records. It is used by the resource "
+                        "models, but its values are not published here, as they are personal data."),
 }
 
 
