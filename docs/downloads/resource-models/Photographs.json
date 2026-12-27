@@ -10,7 +10,9 @@
                     "config": null,
                     "constraints": [],
                     "cssclass": null,
-                    "description": null,
+                    "description": {
+                        "en": "Digital image file(s) of the photograph uploaded to Arches."
+                    },
                     "graph_id": "5b86b81f-0ce7-4e13-b9e5-bf33cac1e062",
                     "helpenabled": false,
                     "helptext": {
@@ -37,7 +39,9 @@
                     "config": null,
                     "constraints": [],
                     "cssclass": null,
-                    "description": null,
+                    "description": {
+                        "en": "External web references to the image files: the URI of the full-resolution image and of its thumbnail."
+                    },
                     "graph_id": "5b86b81f-0ce7-4e13-b9e5-bf33cac1e062",
                     "helpenabled": false,
                     "helptext": {
@@ -64,7 +68,9 @@
                     "config": null,
                     "constraints": [],
                     "cssclass": null,
-                    "description": null,
+                    "description": {
+                        "en": "The archaeological subjects shown in the photograph: the squares, contexts, stratigraphic units and small finds it depicts."
+                    },
                     "graph_id": "5b86b81f-0ce7-4e13-b9e5-bf33cac1e062",
                     "helpenabled": false,
                     "helptext": {
@@ -91,7 +97,9 @@
                     "config": null,
                     "constraints": [],
                     "cssclass": null,
-                    "description": null,
+                    "description": {
+                        "en": "Information about how, when and by whom the photograph was taken: file name, date, viewing direction, photographer, supervisor and free remarks."
+                    },
                     "graph_id": "5b86b81f-0ce7-4e13-b9e5-bf33cac1e062",
                     "helpenabled": false,
                     "helptext": {
@@ -118,7 +126,9 @@
                     "config": null,
                     "constraints": [],
                     "cssclass": null,
-                    "description": null,
+                    "description": {
+                        "en": "Identifier carried over from the legacy database, kept for traceability."
+                    },
                     "graph_id": "5b86b81f-0ce7-4e13-b9e5-bf33cac1e062",
                     "helpenabled": false,
                     "helptext": {
@@ -145,7 +155,9 @@
                     "config": null,
                     "constraints": [],
                     "cssclass": null,
-                    "description": null,
+                    "description": {
+                        "en": "Elements that uniquely identify the photograph: the excavation campaign, the dig area and the photo number."
+                    },
                     "graph_id": "5b86b81f-0ce7-4e13-b9e5-bf33cac1e062",
                     "helpenabled": false,
                     "helptext": {
@@ -598,7 +610,7 @@
             "deploymentdate": null,
             "deploymentfile": null,
             "description": {
-                "en": "The Photographs model records the photographic documentation of the Amheida excavation. Each resource describes a single photograph: how, when and by whom it was taken, the image files and their web references, and the archaeological subjects it depicts — squares, contexts, stratigraphic units and small finds — linking the visual record to the excavation data."
+                "en": "The Photographs model records the photographic documentation of the Amheida excavation. Each resource describes a single photograph: how, when and by whom it was taken, the image files and their web references, and the archaeological subjects it depicts \u2014 squares, contexts, stratigraphic units and small finds \u2014 linking the visual record to the excavation data."
             },
             "edges": [
                 {
@@ -1233,7 +1245,16 @@
                 {
                     "alias": "small_finds",
                     "config": {
-                        "graphs": [],
+                        "graphs": [
+                            {
+                                "graphid": "c2d7c0af-6f6e-4873-bed2-c40d8afe7d69",
+                                "inverseRelationshipConcept": "ac41d9be-79db-4256-b368-2f4559cfbe55",
+                                "name": "Small finds",
+                                "relationshipCollection": "00000000-0000-0000-0000-000000000005",
+                                "relationshipConcept": "ac41d9be-79db-4256-b368-2f4559cfbe55",
+                                "useOntologyRelationship": false
+                            }
+                        ],
                         "searchDsl": "",
                         "searchString": ""
                     },
@@ -1464,9 +1485,9 @@
             "publication": {
                 "graph_id": "5b86b81f-0ce7-4e13-b9e5-bf33cac1e062",
                 "most_recent_edit_id": null,
-                "notes": "Migrated concept/concept-list nodes to reference datatype",
-                "publicationid": "5c88ef75-ab23-4aed-b10f-d09cccb07d69",
-                "published_time": "2026-06-18T12:06:16.132"
+                "notes": null,
+                "publicationid": "de0ac12e-7d05-4753-952a-b70268704cfc",
+                "published_time": "2026-12-27T10:35:57.927"
             },
             "relatable_resource_model_ids": [],
             "resource_2_resource_constraints": [],
@@ -1537,7 +1558,7 @@
                     "en": ""
                 },
                 "datatype": "semantic",
-                "description": "",
+                "description": "Photographic record documenting the Amheida excavation: a single photograph, grouping its identification, image files, the archaeological subjects it depicts and its metadata.",
                 "exportable": false,
                 "fieldname": null,
                 "graph_id": "5b86b81f-0ce7-4e13-b9e5-bf33cac1e062",
@@ -1565,11 +1586,5 @@
             "user_permissions": {},
             "version": ""
         }
-    ],
-    "metadata": {
-        "db": "PostgreSQL 16.11 (Debian 16.11-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
-        "git hash": "fatal: not a git repository (or any of the parent directories): .git",
-        "os": "Linux",
-        "os version": "6.12.90+deb13.1-amd64"
-    }
+    ]
 }
